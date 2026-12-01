@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Walter Casis · CV</title>
+<!-- Source for cv/Walter-Casis-CV-EN.pdf and -ES.pdf. Edit here, then run cv/build.sh. Open with ?lang=es for Spanish. -->
+<style>
+@page{size:A4;margin:14mm 15mm 13mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:9.6pt/1.42 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d1b26;background:#fff}
+.page{max-width:180mm;margin:0 auto}
+a{color:inherit;text-decoration:none}
+header{border-bottom:2px solid #6d3df2;padding-bottom:9px;margin-bottom:12px}
+h1{font-size:23pt;letter-spacing:-.02em;line-height:1.1}
+.role{font-size:11pt;font-weight:600;color:#6d3df2;margin-top:2px}
+.contact{margin-top:6px;font-size:8.8pt;color:#4a4757}
+.contact span+span::before{content:"·";margin:0 6px;color:#a29fb0}
+h2.pb{break-before:page;margin-top:0}
+h2{font-size:9pt;text-transform:uppercase;letter-spacing:.12em;color:#6d3df2;margin:13px 0 6px}
+.summary{color:#33303f}
+.job{margin-bottom:9px;break-inside:avoid}
+.job.first{break-inside:auto}
+.jh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.jh b{font-size:10.2pt}
+.jh .when{font-size:8.8pt;color:#6b6879;white-space:nowrap}
+.org{font-size:9pt;color:#4a4757;margin-bottom:3px}
+ul{padding-left:13px}
+li{margin:1.5px 0}
+li::marker{color:#6d3df2}
+strong{font-weight:700;color:#14121c}
+.proj{margin-bottom:6px;break-inside:avoid}
+.proj b{font-size:9.8pt}
+.proj .url{font-size:8.6pt;color:#6b6879}
+.skills{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.skills dt{font-weight:700}
+footer{margin-top:12px;font-size:8pt;color:#8a8797;text-align:right}
+</style>
+</head>
+<body>
+<div class="page" id="cv"></div>
+<script>
+const C = {
+en:{
+  role:"Engineering Manager · Fintech, Credit Cards & Cloud Modernization",
+  loc:"Buenos Aires, Argentina",
+  hSummary:"Summary",
+  summary:"Engineering Manager with 10+ years in tech, the last 5 leading engineering teams in high-scale fintech. My teams took a credit card platform from 7,000 to 1,000,000+ active cards and delivered <strong>US$3.3M+ in measurable business impact</strong> in revenue, fraud prevented and cost savings. Hands-on with Java, Kotlin and AWS, and bringing AI-assisted workflows into delivery.",
+  hExp:"Experience",
+  jobs:[
+    {t:"Engineering Manager",o:"ITTI Digital · Paraguay (remote)",w:"Jul 2023 – Present",b:[
+      "Led the move from 100% on-premise to cloud microservices, scaling from <strong>7,000 to 1,000,000+ active credit cards</strong> (60% with financing, 7M+ transactions a month).",
+      "Launched in-account cash advance: <strong>US$1M in revenue</strong> in its first 6 months, from fees and interest.",
+      "Rolled out 3D Secure three-way with the provider and the card processor: <strong>US$1.6M in fraud prevented</strong> in the first 2 months.",
+      "Built interest-free installment management, growing installments from <strong>0.4% to 5%</strong> of card purchases.",
+      "Nearly halved API calls: <strong>~US$80K a month</strong> in savings and <strong>US$773K</strong> by September, above the US$740K full-year target.",
+      "Built the real-time cashback engine: crediting from <strong>48–72 hours to minutes</strong>, product CSAT from <strong>4.20 to 4.78</strong>.",
+      "Cut processor file processing from <strong>25 to 1.5 minutes</strong> per file, and manual reconciliation rework from <strong>30% to under 5%</strong> while volume grew from 200K to 3M+ records.",
+      "Reduced critical incidents from <strong>2–3 a week to under 1 a month</strong>.",
+      "Issued every credit card migrated from Banco Visión to ueno bank, in a merger delivered in <strong>6 months</strong>.",
+      "Led teams of up to <strong>12 engineers</strong> across Frontend, Backend and Core Banking; helped build a 7-person Backend pod from scratch, coaching on technology and agile practices.",
+      "Brought Generative AI into the development lifecycle, cutting delivery of some features from <strong>1 week to 2 days</strong>."]},
+    {t:"Tech Lead",o:"Wenance · Argentina (remote)",w:"Jan 2022 – Jul 2023",b:[
+      "Led 4 backend developers building reactive microservices with Spring Boot and WebFlux.",
+      "Standardized REST API practices, improving performance and reliability across financial services."]},
+    {t:"Senior Backend Engineer",o:"Wenance · Argentina (remote)",w:"Dec 2019 – Dec 2021",b:[
+      "Developed reactive microservices to handle peak credit card transaction volumes, with automated test coverage."]},
+    {t:"Solution Architect",o:"Beatcoding · Client: Banco Galicia",w:"May 2019 – Dec 2019",b:[
+      "Designed the architecture to migrate a legacy COBOL credit card system to cloud microservices, planned for a transition without downtime."]},
+    {t:"Programmer Analyst",o:"Garbarino S.A. · Argentina",w:"2017 – 2019",b:[
+      "Developed the branch sales system used by stores nationwide."]},
+    {t:"Full Stack Java Developer",o:"Senasa · Argentina",w:"2013 – 2017",b:[
+      "Requirements gathering, database design and system migrations with Pentaho."]}
+  ],
+  hProj:"Selected projects",
+  projects:[
+    {t:"Invoice Reconciliation & Payment Agent",u:"github.com/WallKsys/autonomous-ap-reconciler",d:"An LLM agent reconciles invoices against purchase orders while a deterministic core decides payments. Idempotent payments, full audit trail, human-review escalation and an MCP server. Automated evals: 10/10 correct decisions, 0 safety violations. Python, Anthropic API, MCP."},
+    {t:"Broker Portfolio & Orders API",u:"github.com/WallKsys/broker-api",d:"Hexagonal architecture with idempotency and concurrency control; unit, Testcontainers and Cucumber BDD tests. Built with AI agents using Spec-Driven Development. Java 25, Spring Boot 4, PostgreSQL."}
+  ],
+  hSkills:"Skills",
+  skills:[
+    ["Leadership","People management, mentoring, performance reviews, technical roadmaps, Scrum"],
+    ["Backend","Java, Kotlin, Python, Spring Boot, WebFlux, Apache Kafka"],
+    ["Cloud & data","AWS (ECS, EKS, RDS, SQS/SNS, S3, CloudWatch), Docker, Kubernetes, PostgreSQL, Oracle, CI/CD"],
+    ["Architecture","Microservices, DDD, Hexagonal, Event-driven, Strangler Fig"],
+    ["Fintech","Core banking, credit cards, transaction engines, cashback, installments, 3D Secure, reconciliation"],
+    ["AI","LLM agents, MCP, evals, Spec-Driven Development, AI-assisted delivery"]
+  ],
+  hEdu:"Education & languages",
+  edu:[
+    "Higher Technician in Systems Analysis — IFTS 12",
+    "Scrum Foundation Professional Certificate (SFPC) — CertiProf",
+    "Spanish: native · English: intermediate (B1/B2)"
+  ],
+  updated:"Updated December 2026"
+},
+es:{
+  role:"Engineering Manager · Fintech, tarjetas de crédito y modernización en la nube",
+  loc:"Buenos Aires, Argentina",
+  hSummary:"Perfil",
+  summary:"Engineering Manager con más de 10 años en tecnología, los últimos 5 liderando equipos de ingeniería en fintech de alto volumen. Mis equipos llevaron una plataforma de tarjetas de 7.000 a más de 1.000.000 de tarjetas activas y generaron <strong>más de US$3,3M de impacto medible en el negocio</strong> entre ingresos, fraude prevenido y ahorro. Con base técnica en Java, Kotlin y AWS, e integrando flujos asistidos por IA en la entrega.",
+  hExp:"Experiencia",
+  jobs:[
+    {t:"Engineering Manager",o:"ITTI Digital · Paraguay (remoto)",w:"Jul 2023 – Presente",b:[
+      "Lideré el paso de 100% on-premise a microservicios en la nube, escalando de <strong>7.000 a más de 1.000.000 de tarjetas activas</strong> (60% con financiación, más de 7M de transacciones por mes).",
+      "Lanzamos adelanto en cuenta: <strong>US$1M de ingresos</strong> en sus primeros 6 meses, por comisiones e intereses.",
+      "Implementamos 3D Secure en forma tripartita con el proveedor y la procesadora: <strong>US$1,6M de fraude prevenido</strong> en los primeros 2 meses.",
+      "Construimos la gestión de cuotas sin interés: pasaron de <strong>0,4% a 5%</strong> de las compras con tarjeta.",
+      "Redujimos casi a la mitad las llamadas a APIs: <strong>~US$80K por mes</strong> de ahorro y <strong>US$773K</strong> a septiembre, por encima de la meta anual de US$740K.",
+      "Construimos el motor online de reintegros: acreditación de <strong>48–72 horas a minutos</strong>, con el CSAT del producto de <strong>4,20 a 4,78</strong>.",
+      "Bajamos el procesamiento de archivos de la procesadora de <strong>25 a 1,5 minutos</strong> por archivo, y el retrabajo manual de conciliación de <strong>30% a menos de 5%</strong> mientras el volumen pasaba de 200K a más de 3M de registros.",
+      "Reduje los incidentes críticos de <strong>2–3 por semana a menos de 1 por mes</strong>.",
+      "Mi equipo emitió todas las tarjetas migradas de Banco Visión a ueno bank, en una fusión concretada en <strong>6 meses</strong>.",
+      "Lideré equipos de hasta <strong>12 ingenieros</strong> de Frontend, Backend y Core Banking; ayudé a armar desde cero un pod de Backend de 7, formando en tecnología y metodologías ágiles.",
+      "Integré IA generativa en el ciclo de desarrollo: algunas funcionalidades pasaron de entregarse en <strong>1 semana a 2 días</strong>."]},
+    {t:"Tech Lead",o:"Wenance · Argentina (remoto)",w:"Ene 2022 – Jul 2023",b:[
+      "Lideré 4 desarrolladores backend construyendo microservicios reactivos con Spring Boot y WebFlux.",
+      "Estandaricé las prácticas de APIs REST, mejorando rendimiento y confiabilidad de los servicios financieros."]},
+    {t:"Senior Backend Engineer",o:"Wenance · Argentina (remoto)",w:"Dic 2019 – Dic 2021",b:[
+      "Desarrollé microservicios reactivos para soportar picos de transacciones de tarjetas, con cobertura de tests automatizados."]},
+    {t:"Arquitecto de soluciones",o:"Beatcoding · Cliente: Banco Galicia",w:"May 2019 – Dic 2019",b:[
+      "Diseñé la arquitectura para migrar un sistema legacy de tarjetas en COBOL a microservicios en la nube, planificada para una transición sin caída del servicio."]},
+    {t:"Analista Programador",o:"Garbarino S.A. · Argentina",w:"2017 – 2019",b:[
+      "Desarrollo del sistema comercial de sucursales a nivel nacional."]},
+    {t:"Desarrollador Java Full Stack",o:"Senasa · Argentina",w:"2013 – 2017",b:[
+      "Relevamiento, diseño de base de datos y migración de sistemas con Pentaho."]}
+  ],
+  hProj:"Proyectos destacados",
+  projects:[
+    {t:"Agente de conciliación de facturas y pagos",u:"github.com/WallKsys/autonomous-ap-reconciler",d:"Un agente LLM concilia facturas contra órdenes de compra mientras un núcleo determinístico decide los pagos. Pagos idempotentes, auditoría completa, escalamiento a revisión humana y un servidor MCP. Evals automatizados: 10/10 decisiones correctas, 0 violaciones de seguridad. Python, Anthropic API, MCP."},
+    {t:"API de cartera y órdenes de bróker",u:"github.com/WallKsys/broker-api",d:"Arquitectura hexagonal con idempotencia y control de concurrencia; tests unitarios, de integración con Testcontainers y BDD con Cucumber. Construido con agentes de IA mediante Spec-Driven Development. Java 25, Spring Boot 4, PostgreSQL."}
+  ],
+  hSkills:"Conocimientos",
+  skills:[
+    ["Liderazgo","Gestión de personas, mentoring, evaluaciones de desempeño, roadmaps técnicos, Scrum"],
+    ["Backend","Java, Kotlin, Python, Spring Boot, WebFlux, Apache Kafka"],
+    ["Nube y datos","AWS (ECS, EKS, RDS, SQS/SNS, S3, CloudWatch), Docker, Kubernetes, PostgreSQL, Oracle, CI/CD"],
+    ["Arquitectura","Microservicios, DDD, hexagonal, event-driven, Strangler Fig"],
+    ["Fintech","Core banking, tarjetas de crédito, motores transaccionales, reintegros, cuotas, 3D Secure, conciliación"],
+    ["IA","Agentes LLM, MCP, evals, Spec-Driven Development, entrega asistida por IA"]
+  ],
+  hEdu:"Formación e idiomas",
+  edu:[
+    "Técnico Superior en Análisis de Sistemas — IFTS 12",
+    "Scrum Foundation Professional Certificate (SFPC) — CertiProf",
+    "Español: nativo · Inglés: intermedio (B1/B2)"
+  ],
+  updated:"Actualizado en diciembre de 2026"
+}};
+const lang = new URLSearchParams(location.search).get('lang')==='es' ? 'es' : 'en';
+const d = C[lang];
+document.documentElement.lang = lang;
+document.title = `Walter Casis · CV (${lang.toUpperCase()})`;
+document.getElementById('cv').innerHTML = `
+<header>
+  <h1>Walter Casis</h1>
+  <div class="role">${d.role}</div>
+  <div class="contact"><span>${d.loc}</span><span><a href="mailto:walter.casis.ar@gmail.com">walter.casis.ar@gmail.com</a></span><span><a href="https://linkedin.com/in/wallksys">linkedin.com/in/wallksys</a></span><span><a href="https://github.com/WallKsys">github.com/WallKsys</a></span><span><a href="https://wallksys.github.io">wallksys.github.io</a></span></div>
+</header>
+<h2>${d.hSummary}</h2>
+<p class="summary">${d.summary}</p>
+<h2>${d.hExp}</h2>
+${d.jobs.map((j,i)=>`<div class="job${i===0?' first':''}"><div class="jh"><b>${j.t}</b><span class="when">${j.w}</span></div><div class="org">${j.o}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+<h2 class="pb">${d.hProj}</h2>
+${d.projects.map(p=>`<div class="proj"><b>${p.t}</b> <a class="url" href="https://${p.u}">· ${p.u}</a><div>${p.d}</div></div>`).join('')}
+<h2>${d.hSkills}</h2>
+<dl class="skills">${d.skills.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+<h2>${d.hEdu}</h2>
+<ul>${d.edu.map(x=>`<li>${x}</li>`).join('')}</ul>
+<footer>${d.updated}</footer>`;
+</script>
+</body>
+</html>
