@@ -3,178 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walter Casis · Engineering Manager</title>
-<meta name="description" content="Engineering Manager with 10+ years in tech and 5 leading engineering teams in fintech, core banking and cloud modernization. Buenos Aires, Argentina.">
-<meta name="theme-color" content="#070812">
+<title>Walter Casis · Engineering Manager · Fintech</title>
+<meta name="description" content="Engineering Manager with 10+ years in tech and 5 leading engineering teams in fintech: credit cards, transaction engines and cloud modernization. Buenos Aires, Argentina.">
+<meta name="theme-color" content="#0b0a12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070812;--bg2:#0d0f1d;--surface:rgba(255,255,255,.04);--surface-solid:#11142a;
-  --text:#eef0ff;--muted:#9aa0c0;--line:rgba(255,255,255,.09);
-  --a1:#8b5cf6;--a2:#22d3ee;--a3:#f472b6;
-  --grad:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));
-  --glow:rgba(139,92,246,.35);--orb-op:.55;--noise:.07;
-  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --bg:#0b0a12;--bg2:#12101c;--surface:#15131f;--surface2:#1c1928;
+  --text:#f3f1fa;--muted:#a19cb5;--line:rgba(255,255,255,.08);
+  --k1:#7c3aed;--k2:#ec4899;--k3:#f97316;
+  --card:linear-gradient(125deg,#5b21b6 0%,#7c3aed 28%,#ec4899 64%,#f97316 100%);
+  --hot:linear-gradient(90deg,var(--k1),var(--k2),var(--k3));
+  --rev:#22c55e;--fraud:#f43f5e;--save:#f59e0b;--cust:#3b82f6;--grow:#ec4899;--scale:#8b5cf6;--ops:#06b6d4;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --shadow:0 30px 60px -25px rgba(0,0,0,.7);
 }
 :root[data-theme="light"]{
-  --bg:#f6f4ff;--bg2:#ffffff;--surface:rgba(255,255,255,.75);--surface-solid:#ffffff;
-  --text:#14122b;--muted:#5d5a7d;--line:rgba(20,18,43,.1);
-  --a1:#6d3df2;--a2:#0891b2;--a3:#db2777;--glow:rgba(109,61,242,.25);--orb-op:.35;--noise:.04;
+  --bg:#faf8f4;--bg2:#ffffff;--surface:#ffffff;--surface2:#f3efe8;
+  --text:#1a1626;--muted:#655f78;--line:rgba(26,22,38,.1);
+  --rev:#16a34a;--fraud:#e11d48;--save:#d97706;--cust:#2563eb;--grow:#db2777;--scale:#7c3aed;--ops:#0891b2;
+  --shadow:0 30px 60px -30px rgba(60,40,90,.35);
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--a1);color:#fff}
-
-/* background layers */
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--orb-op);animation:float 18s ease-in-out infinite}
-.orb.o1{width:560px;height:560px;background:var(--a1);top:-160px;left:-120px}
-.orb.o2{width:480px;height:480px;background:var(--a2);top:30%;right:-160px;animation-delay:-6s}
-.orb.o3{width:420px;height:420px;background:var(--a3);bottom:-140px;left:25%;animation-delay:-11s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--noise);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.spot{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(circle,var(--glow),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .3s}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+::selection{background:var(--k2);color:#fff}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+em{font-family:var(--serif);font-style:italic;font-weight:500}
+.hot{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
-.nav{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:20px}
-.logo{font-weight:800;letter-spacing:-.02em;font-size:18px}
-.logo i{font-family:var(--serif);font-style:italic;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
-.links a{position:relative;transition:color .2s}
-.links a:hover,.links a.on{color:var(--text)}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1140px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo i{width:26px;height:17px;border-radius:4px;background:var(--card);display:inline-block}
+.links{display:flex;gap:4px;margin-left:auto;font-size:13.5px}
+.links a{padding:7px 12px;border-radius:8px;color:var(--muted);transition:.2s}
+.links a:hover,.links a.on{color:var(--text);background:var(--surface2)}
 .tools{display:flex;gap:8px;align-items:center}
-.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.seg button{border:0;background:none;color:var(--muted);font:600 12px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer;transition:.2s}
-.seg button[aria-pressed="true"]{background:var(--grad);color:#fff}
-.icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:15px;transition:.2s}
-.icon:hover{border-color:var(--a1);box-shadow:0 0 0 4px var(--glow)}
-@media(max-width:860px){.links{display:none}.tools{margin-left:auto}}
-
-/* layout */
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-section{padding:110px 0 30px;position:relative}
-.label{display:flex;align-items:center;gap:12px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a2);margin-bottom:18px}
-.label::after{content:"";height:1px;width:56px;background:var(--grad)}
-h2{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:820px;margin-bottom:44px}
-em,.it{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:600 12px var(--mono);padding:5px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.icon{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:14px}
+@media(max-width:900px){.links{display:none}.tools{margin-left:auto}}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
 /* hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 70px}
-.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(8px);border-radius:999px;padding:7px 16px 7px 12px;font-size:13px;color:var(--muted);width:max-content;max-width:100%}
-.dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-h1{font-size:clamp(46px,9.5vw,118px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px}
-h1 em{display:block;font-size:.92em;letter-spacing:-.03em}
-.role{font-size:clamp(18px,2.4vw,26px);color:var(--muted);min-height:1.6em}
-.role b{color:var(--text);font-weight:600}
-.caret{display:inline-block;width:2px;height:1.1em;background:var(--a2);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.sub{max-width:640px;color:var(--muted);margin-top:18px;font-size:18px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);transition:transform .2s,box-shadow .2s,border-color .2s}
-.btn:hover{transform:translateY(-3px);border-color:var(--a1);box-shadow:0 12px 34px -10px var(--glow)}
-.btn.pri{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 12px 34px -10px var(--a1)}
-.btn.pri:hover{box-shadow:0 16px 44px -8px var(--a1)}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border:1px solid var(--line);border-radius:20px;background:var(--surface);backdrop-filter:blur(10px);overflow:hidden}
-.strip div{padding:26px 24px;border-right:1px solid var(--line)}
-.strip div:last-child{border:0}
-.strip b{display:block;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.04em;line-height:1.05}
-.strip span{font-size:13px;color:var(--muted)}
-@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-.scroll{margin-top:40px;font:500 11px var(--mono);letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:12px}
-.scroll i{width:1px;height:42px;background:linear-gradient(var(--a2),transparent);animation:drop 2s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero{position:relative;padding:90px 0 60px;overflow:hidden}
+.hero-bg{position:absolute;inset:-10% -20% auto auto;width:900px;height:900px;opacity:.22;pointer-events:none;z-index:-1}
+:root[data-theme="light"] .hero-bg{opacity:.3}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+.status{display:inline-flex;gap:10px;align-items:center;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.status b{color:var(--rev);font-weight:600}
+.status b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--rev);margin-right:7px;vertical-align:1px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 22px}
+h1 em{font-weight:500;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--muted);max-width:560px}
+.lead strong{color:var(--text);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--k2)}
+.btn.pri{background:var(--text);color:var(--bg);border-color:var(--text)}
 
-/* marquee */
-.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;margin-top:70px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.track{display:flex;gap:46px;width:max-content;animation:slide 40s linear infinite;font:500 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.track span::before{content:"✦";margin-right:46px;color:var(--a1)}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* credit card */
+.cc{perspective:1400px;width:min(430px,100%);aspect-ratio:1.586;justify-self:center;outline:none;cursor:pointer}
+.cc-in{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+@media(hover:hover){.cc:hover .cc-in{transform:rotateY(180deg)}}
+.cc:focus-within .cc-in,.cc.flip .cc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#fff;box-shadow:var(--shadow)}
+.front{background:var(--card);padding:24px 26px;display:flex;flex-direction:column}
+.front svg.g{position:absolute;inset:0;width:100%;height:100%;opacity:.28}
+.front>*:not(svg){position:relative}
+.ftop{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:-.01em}
+.ftop em{font-size:20px}
+.chip{width:46px;height:34px;border-radius:7px;margin-top:22px;background:linear-gradient(135deg,#fde68a,#d4a017 60%,#fbbf24);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip::before{content:"";position:absolute;inset:9px 0;border-block:1px solid rgba(0,0,0,.25)}
+.chip::after{content:"";position:absolute;inset:0 15px;border-inline:1px solid rgba(0,0,0,.25)}
+.num{font:500 clamp(14px,2.4vw,19px) var(--mono);letter-spacing:.14em;margin-top:auto;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fbot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-family:var(--mono)}
+.fbot small{display:block;font-size:9px;letter-spacing:.14em;opacity:.75}
+.fbot span{font-size:14px;letter-spacing:.08em;font-weight:600}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#1d1730,#2a1f45);padding-bottom:20px;display:flex;flex-direction:column}
+.stripe{height:46px;background:#0a0810;margin-top:22px}
+.sig{margin:16px 22px 0;display:flex;align-items:center;gap:10px}
+.sig div{flex:1;height:38px;border-radius:4px;background:repeating-linear-gradient(-45deg,#f5f0ff,#f5f0ff 6px,#ebe3fb 6px,#ebe3fb 12px);color:#2a1f45;font:italic 500 15px var(--serif);display:flex;align-items:center;padding:0 12px;overflow:hidden;white-space:nowrap}
+.sig span{font:600 12px var(--mono);background:#fff;color:#2a1f45;border-radius:4px;padding:9px 10px}
+.blinks{display:flex;flex-wrap:wrap;gap:8px;margin:auto 22px 0}
+.blinks a{font:500 12px var(--mono);padding:7px 11px;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.blinks a:hover{background:rgba(255,255,255,.2)}
+.found{margin:10px 22px 0;font:400 10px var(--mono);opacity:.6;letter-spacing:.04em}
+.cc-hint{text-align:center;font:400 11px var(--mono);color:var(--muted);margin-top:14px;letter-spacing:.06em}
 
-/* cards with spotlight border */
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(10px);overflow:hidden;transition:transform .3s,border-color .3s}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a1) 55%,var(--line))}
-.card:hover::before{opacity:1}
-.grid{display:grid;gap:18px}
-.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.subh{margin:56px 0 0;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-.strip.sm{margin-top:16px}
-.strip.sm b{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
-.big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:10px}
-.card p{color:var(--muted);font-size:15px}
-.ico{font-size:28px;margin-bottom:14px}
-.card h3{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
-.card .more{margin-top:18px;display:inline-flex;gap:6px;color:var(--a2);font-weight:600;font-size:14px}
-.card .more:hover{gap:12px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:16px}
-.tags li{font:500 12px var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--a1) 12%,transparent);color:var(--text)}
+/* balance */
+.balance{margin-top:70px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden}
+@media(max-width:860px){.balance{grid-template-columns:1fr}}
+.bal-main{padding:28px 30px}
+.cap{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.amount{font:600 clamp(36px,5.4vw,60px)/1.05 var(--mono);letter-spacing:-.03em;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:3px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.legend>span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:8px}
+.legend b{color:var(--text);font:600 13px var(--mono);margin-left:4px}
+.bal-side{border-left:1px solid var(--line);display:grid;grid-template-rows:repeat(3,1fr)}
+@media(max-width:860px){.bal-side{border-left:0;border-top:1px solid var(--line);grid-template-rows:none;grid-template-columns:repeat(3,1fr)}}
+.bal-side div{padding:18px 26px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.bal-side div:last-child{border-bottom:0}
+@media(max-width:860px){.bal-side div{border-bottom:0;border-right:1px solid var(--line);padding:16px}.bal-side div:last-child{border-right:0}}
+.bal-side b{font:600 24px var(--mono);letter-spacing:-.02em}
 
-/* timeline */
-.tl{position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--a1),var(--a2),transparent)}
-.job{position:relative;margin-bottom:26px;overflow:visible}
-.job::after{content:"";position:absolute;left:-34px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--a2);box-shadow:0 0 0 5px var(--glow)}
-.job .when{font:500 12px var(--mono);letter-spacing:.1em;color:var(--a2);text-transform:uppercase}
-.job h3{font-size:22px;letter-spacing:-.02em;margin:4px 0 2px}
-.job .org{color:var(--muted);font-size:15px;margin-bottom:10px}
-.job ul{padding-left:18px;color:var(--muted);font-size:15px}
-.job li{margin:6px 0}
-.job li::marker{color:var(--a1)}
-.job li strong{color:var(--text)}
+/* sections */
+section{padding:100px 0 20px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px;border-bottom:2px solid var(--text);padding-bottom:14px;margin-bottom:10px}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.meta{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+.intro{color:var(--muted);max-width:640px;margin:16px 0 26px}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.skills h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a2);margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:7px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:14px;transition:.2s}
-.chips span:hover{border-color:var(--a1);transform:translateY(-2px);background:color-mix(in srgb,var(--a1) 14%,transparent)}
+/* transactions */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font:500 13px var(--sans);padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tx{border-bottom:1px solid var(--line)}
+.tx summary{list-style:none;display:grid;grid-template-columns:86px 1fr 130px 210px 20px;gap:16px;align-items:center;padding:16px 6px;cursor:pointer;transition:background .2s;border-radius:10px}
+.tx summary::-webkit-details-marker{display:none}
+.tx summary:hover{background:var(--surface)}
+.ref{font:400 12px var(--mono);color:var(--muted)}
+.concept{font-weight:600;font-size:16px}
+.concept small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.cat{justify-self:start;font:500 12px var(--sans);padding:4px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);white-space:nowrap}
+.amt{font:600 18px var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.pos{color:var(--rev)}
+.amt small{display:block;font:400 11px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.chev{color:var(--muted);transition:transform .25s;text-align:center}
+.tx[open] .chev{transform:rotate(90deg)}
+.tx-body{display:grid;grid-template-columns:86px 1fr 1fr;gap:16px;padding:2px 6px 22px}
+.tx-body div{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.tx-body div b{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:4px}
+.tx-body div strong{color:var(--text)}
+.tx-body .sp{background:none;border:0;padding:0}
+@media(max-width:760px){
+  .tx summary{grid-template-columns:1fr auto;gap:6px 12px}
+  .tx summary .ref,.tx summary .chev{display:none}
+  .tx summary .cat{grid-row:2}
+  .tx summary .amt{grid-row:1/3;grid-column:2}
+  .tx-body{grid-template-columns:1fr}.tx-body .sp{display:none}
+}
+.tx[hidden]{display:none}
 
-/* contact */
-.cta{text-align:center;padding:70px 28px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,transparent),color-mix(in srgb,var(--a2) 14%,transparent));position:relative;overflow:hidden}
-.cta h2{margin:0 auto 18px}
-.cta p{color:var(--muted);max-width:560px;margin:0 auto}
-.cta .btns{justify-content:center}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:50px 24px 40px}
+/* history */
+.hist{display:grid}
+.hrow{display:grid;grid-template-columns:170px 1fr 1.3fr;gap:24px;padding:22px 6px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.hrow{grid-template-columns:1fr;gap:6px}}
+.hrow .when{font:500 13px var(--mono);color:var(--muted)}
+.hrow h3{font-size:18px;letter-spacing:-.01em}
+.hrow .org{font-size:14px;color:var(--muted)}
+.hrow p{font-size:15px;color:var(--muted)}
+.hrow p strong{color:var(--text)}
+.hrow .jump{display:inline-block;margin-top:6px;font:500 13px var(--mono);color:var(--k2)}
 
+/* API */
+.api{display:grid;gap:22px;margin-top:26px}
+.ep{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.ep-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px;border-bottom:1px solid var(--line);font:500 14px var(--mono)}
+.ep-head .path{flex:1;min-width:0;overflow:auto;white-space:nowrap}
+.ep-head .ver{font:400 12px var(--mono);color:var(--muted)}
+.verb{font-weight:600;font-size:12px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--c,var(--rev)) 18%,transparent);color:var(--c,var(--rev))}
+.ep-body{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+@media(max-width:900px){.ep-body{grid-template-columns:1fr}}
+.ep-doc{padding:22px 22px 24px;border-right:1px solid var(--line)}
+@media(max-width:900px){.ep-doc{border-right:0;border-bottom:1px solid var(--line)}}
+.ep-doc h3{font-size:22px;letter-spacing:-.015em;margin-bottom:6px}
+.tagline{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--k2);margin-bottom:12px}
+.ep-doc>p{font-size:15px;color:var(--muted)}
+.ep-doc h4{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px;color:var(--text)}
+.ep-doc h4::before{content:"## ";color:var(--muted)}
+.ep-doc ul{list-style:none;display:grid;gap:7px}
+.ep-doc li{font-size:14.5px;color:var(--muted);padding-left:18px;position:relative}
+.ep-doc li::before{content:"→";position:absolute;left:0;color:var(--k2);font-family:var(--mono);font-size:13px}
+.ep-doc li strong{color:var(--text);font-weight:600}
+.ep-side{padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font:500 12px var(--mono);padding:4px 9px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}
+pre{margin:0;padding:14px 16px;border-radius:10px;background:#0d0b14;color:#e9e4f7;font:400 12.5px/1.6 var(--mono);overflow:auto;border:1px solid rgba(255,255,255,.06)}
+pre .s{color:#86efac}pre .n{color:#fbbf24}pre .k{color:#c4b5fd}pre .h{color:#f9a8d4}pre .c{color:#7d7891}
+.ep-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ep-links a{font:500 13px var(--mono);padding:8px 12px;border-radius:8px;border:1px solid var(--line);transition:.2s}
+.ep-links a:hover{border-color:var(--k2);color:var(--k2)}
+/* terms */
+.terms{counter-reset:cl;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.cl{padding:24px;border-right:1px solid var(--line);position:relative}
+.cl:last-child{border-right:0}
+@media(max-width:1100px){.cl{border-bottom:1px solid var(--line)}}
+.cl::before{counter-increment:cl;content:"§ " counter(cl);font:600 13px var(--mono);color:var(--k2);display:block;margin-bottom:12px}
+.cl h3{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin-bottom:10px}
+.cl p{font-size:14.5px;color:var(--muted)}
+.fine{font:400 12px var(--mono);color:var(--muted);margin-top:14px}
+
+/* spec sheet */
+.spec{margin-top:26px;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:14px 6px;border-bottom:1px dashed var(--line)}
+@media(max-width:640px){.spec div{grid-template-columns:1fr;gap:2px}}
+.spec dt{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spec dd{font-size:15px}
+
+/* contact / receipt */
+.next{display:grid;grid-template-columns:1fr 400px;gap:50px;align-items:center;margin-top:30px}
+@media(max-width:860px){.next{grid-template-columns:1fr}}
+.next h2{font-size:clamp(36px,6vw,68px)}
+.next p{color:var(--muted);font-size:18px;margin-top:16px;max-width:480px}
+.receipt{background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:26px 26px 30px;font:400 13.5px var(--mono);position:relative;box-shadow:var(--shadow)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 8px -2px,transparent 9px,var(--bg2) 10px) 0 0/16px 12px repeat-x}
+.receipt h3{font:600 13px var(--mono);letter-spacing:.16em;text-align:center;text-transform:uppercase}
+.receipt .tc{text-align:center;color:var(--muted);font-size:11.5px;margin:4px 0 16px}
+.rline{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rline span:first-child{color:var(--muted)}
+.rline span:last-child{text-align:right}
+.rline a:hover{color:var(--k2)}
+.rtotal{display:flex;justify-content:space-between;padding:14px 0 4px;font-weight:600;font-size:15px}
+.rtotal b{color:var(--rev)}
+.receipt .btns{margin-top:18px}
+.receipt .btn{font:600 13px var(--sans);padding:10px 14px;flex:1;justify-content:center}
+.barcode{height:34px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--text) 0 2px,transparent 2px 4px,var(--text) 4px 5px,transparent 5px 8px,var(--text) 8px 11px,transparent 11px 12px);opacity:.75}
+
+footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="progress"></div>
-<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-<div class="spot" id="spot"></div>
-<div class="grain"></div>
-
-<header id="hdr">
+<header>
   <div class="nav">
-    <a class="logo" href="#top">walter<i>.casis</i></a>
+    <a class="logo" href="#top"><i></i>Walter Casis</a>
     <nav class="links">
-      <a href="#impact" data-i18n="n1">Impact</a>
-      <a href="#career" data-i18n="n2">Career</a>
-      <a href="#build" data-i18n="n3">Projects</a>
-      <a href="#lead" data-i18n="n4">Leadership</a>
-      <a href="#stack" data-i18n="n5">Stack</a>
-      <a href="#contact" data-i18n="n6">Contact</a>
+      <a href="#balance" data-i18n="n1">Balance</a>
+      <a href="#transactions" data-i18n="n2">Transactions</a>
+      <a href="#history" data-i18n="n3">History</a>
+      <a href="#api">API</a>
+      <a href="#terms" data-i18n="n5">Terms</a>
+      <a href="#specs" data-i18n="n6">Specs</a>
+      <a href="#next" data-i18n="n7">Contact</a>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language">
@@ -186,243 +261,395 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:50px 24px 40p
 </header>
 
 <main id="top">
-<div class="wrap">
-
-  <div class="hero">
-    <div class="pill rv"><span class="dot"></span><span data-i18n="pill">Available now · Buenos Aires, Argentina</span></div>
-    <h1 class="rv d1">Walter<em class="grad">Casis</em></h1>
-    <div class="role rv d2"><b data-i18n="roleLead">Engineering Manager</b> · <span id="typed"></span><span class="caret"></span></div>
-    <p class="sub rv d3" data-i18n="sub">10+ years in tech, the last 5 leading engineering teams in high-scale fintech: credit cards, transaction engines and cloud migrations. Hands-on with Java, Kotlin and AWS, now bringing AI-assisted workflows into delivery.</p>
-    <div class="btns rv d4">
-      <a class="btn pri" href="#contact"><span data-i18n="cta1">Let's talk</span> →</a>
-      <a class="btn cv-link" href="cv/Walter-Casis-CV-EN.pdf" download><span data-i18n="cvdl">Download CV</span> ↓</a>
-      <a class="btn" href="#build" data-i18n="cta2">See projects</a>
-      <a class="btn" href="https://linkedin.com/in/wallksys" target="_blank" rel="noopener">LinkedIn ↗</a>
+<div class="hero">
+  <svg class="hero-bg" id="guil-bg" viewBox="0 0 900 900" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="rv">
+        <div class="status"><span data-i18n="st">Status</span> <b data-i18n="stv">Available now</b> · Buenos Aires, AR</div>
+        <h1 data-i18n="h1">Engineering Manager for products that <em class="hot">move money</em>.</h1>
+        <p class="lead" data-i18n="lead">More than a decade building software, the last five leading the teams behind credit cards, transaction engines and cloud migrations. I measure my work by what it moves: <strong>revenue, fraud stopped and money saved</strong>.</p>
+        <div class="btns">
+          <a class="btn pri cv-link" href="cv/Walter-Casis-CV-EN.pdf" download><span data-i18n="cvdl">Download CV</span> ↓</a>
+          <a class="btn" href="#transactions" data-i18n="cta2">See transactions</a>
+          <a class="btn" href="mailto:walter.casis.ar@gmail.com" data-i18n="cta3">Email me</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="cc" id="cc" tabindex="0" aria-label="Business card. Flip it to see contact details.">
+          <div class="cc-in">
+            <div class="face front">
+              <svg class="g" id="guil-card" viewBox="0 0 430 271" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+              <div class="ftop"><span>walter.casis</span><em>EM</em></div>
+              <div class="chip"></div>
+              <div class="num">FINTECH · CARDS · CLOUD</div>
+              <div class="fbot">
+                <div><small>CARDHOLDER</small><span>WALTER CASIS</span></div>
+                <div style="text-align:right"><small>MEMBER SINCE</small><span>2013</span></div>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="stripe"></div>
+              <div class="sig"><div>Walter Casis</div><span>EM·5Y</span></div>
+              <div class="blinks">
+                <a href="mailto:walter.casis.ar@gmail.com">Email</a>
+                <a href="https://linkedin.com/in/wallksys" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://github.com/WallKsys" target="_blank" rel="noopener">GitHub ↗</a>
+                <a class="cv-link" href="cv/Walter-Casis-CV-EN.pdf" download>CV ↓</a>
+              </div>
+              <div class="found" data-i18n="found">If found, please get in touch.</div>
+            </div>
+          </div>
+        </div>
+        <div class="cc-hint" data-i18n="hint">↻ hover or tap the card</div>
+      </div>
     </div>
 
-    <div class="strip rv d4">
-      <div><b class="grad" data-count="10" data-suffix="+">0</b><span data-i18n="h1s">years in tech</span></div>
-      <div><b class="grad" data-count="5">0</b><span data-i18n="h2s">years leading engineering teams</span></div>
-      <div><b class="grad" data-count="1" data-suffix="M+">0</b><span data-i18n="h3s">active credit cards on the platform</span></div>
-      <div><b class="grad" data-count="3.3" data-dec="1" data-prefix="US$" data-suffix="M+">0</b><span data-i18n="h4s">in business impact: revenue, fraud prevented and savings</span></div>
+    <div class="balance rv" id="balance">
+      <div class="bal-main">
+        <div class="cap" data-i18n="b1">Cumulative business impact · ITTI Digital</div>
+        <div class="amount"><span data-count="3373000" data-prefix="US$">US$0</span></div>
+        <div class="bar" aria-hidden="true"><i style="flex:1600;background:var(--fraud)"></i><i style="flex:1000;background:var(--rev)"></i><i style="flex:773;background:var(--save)"></i></div>
+        <div class="legend">
+          <span style="--c:var(--fraud)"><span data-i18n="lg1">Fraud prevented</span> <b data-i18n="lgv1">US$1.6M</b></span>
+          <span style="--c:var(--rev)"><span data-i18n="lg2">Revenue</span> <b>US$1M</b></span>
+          <span style="--c:var(--save)"><span data-i18n="lg3">Savings</span> <b>US$773K</b></span>
+        </div>
+      </div>
+      <div class="bal-side">
+        <div><span class="cap" data-i18n="b2">Active cards on the platform</span><b>1M+</b></div>
+        <div><span class="cap" data-i18n="b3">Years in tech</span><b>10+</b></div>
+        <div><span class="cap" data-i18n="b4">Years leading teams</span><b>5</b></div>
+      </div>
     </div>
-    <div class="scroll"><i></i>SCROLL</div>
   </div>
+</div>
 
-  <div class="marq rv"><div class="track" id="track"></div></div>
-
-  <!-- IMPACT -->
-  <section id="impact">
-    <div class="label rv">01 / <span data-i18n="n1">Impact</span></div>
-    <h2 class="rv" data-i18n="t1">Results, <em class="grad">measured</em> in production.</h2>
-    <div class="grid g3">
-      <div class="card rv"><div class="big grad">US$1M</div><p data-i18n="i1">Revenue in the first 6 months of the in-account cash advance feature, from fees and interest.</p></div>
-      <div class="card rv d1"><div class="big grad" data-i18n="i2n">US$1.6M</div><p data-i18n="i2">Fraud prevented in the first 2 months of 3D Secure, rolled out three-way with the provider and the card processor.</p></div>
-      <div class="card rv d2"><div class="big grad">US$773K</div><p data-i18n="i3">Saved by September (~US$80K a month) by nearly halving API calls, beating the US$740K full-year target.</p></div>
-      <div class="card rv"><div class="big grad" data-i18n="i4n">0.4% → 5%</div><p data-i18n="i4">Share of card purchases made in interest-free installments, after building installment management.</p></div>
-      <div class="card rv d1"><div class="big grad">7K → 1M+</div><p data-i18n="i5">Active credit cards, 60% with financing and 7M+ transactions a month, after moving from on-premise to cloud microservices.</p></div>
-      <div class="card rv d2"><div class="big grad" data-i18n="i6n">4.20 → 4.78</div><p data-i18n="i6">Product CSAT after building the real-time cashback engine: from 48–72 hours to minutes.</p></div>
+<div class="wrap">
+  <!-- TRANSACTIONS -->
+  <section id="transactions">
+    <div class="sh rv"><h2 data-i18n="t2">Transactions</h2><div class="meta">ITTI Digital · Jul 2023 — <span data-i18n="now">today</span><br><span data-i18n="m2">11 entries</span></div></div>
+    <p class="intro rv" data-i18n="i2">Every row is an initiative my teams delivered. Open one to see what we did and what it moved.</p>
+    <div class="filters rv" id="filters">
+      <button data-f="all" aria-pressed="true" data-i18n="fAll">All</button>
+      <button data-f="rev" data-i18n="cRev">Revenue</button>
+      <button data-f="fraud" data-i18n="cFraud">Fraud</button>
+      <button data-f="save" data-i18n="cSave">Savings</button>
+      <button data-f="cust" data-i18n="cCust">Customers</button>
+      <button data-f="grow" data-i18n="cGrow">Growth</button>
+      <button data-f="scale" data-i18n="cScale">Scale</button>
+      <button data-f="ops" data-i18n="cOps">Operations</button>
     </div>
-    <h3 class="subh rv" data-i18n="t1b">The engineering behind it</h3>
-    <div class="strip sm rv">
-      <div><b class="grad" data-i18n="e1n">25 → 1.5 min</b><span data-i18n="e1">per processor file, so other areas get data much sooner</span></div>
-      <div><b class="grad" data-i18n="e2n">&lt;1 / month</b><span data-i18n="e2">critical incidents, down from 2–3 a week</span></div>
-      <div><b class="grad">30% → &lt;5%</b><span data-i18n="e3">manual reconciliation rework while volume grew 15×</span></div>
-      <div><b class="grad" data-i18n="e4n">6 months</b><span data-i18n="e4">to deliver the ueno bank / Banco Visión merger, with every migrated card issued by my team</span></div>
-    </div>
-  </section>
-
-  <!-- CAREER -->
-  <section id="career">
-    <div class="label rv">02 / <span data-i18n="n2">Career</span></div>
-    <h2 class="rv" data-i18n="t2">From backend code to <em class="grad">leading teams</em>.</h2>
-    <div class="tl">
-      <div class="card job rv">
-        <div class="when">Jul 2023 — <span data-i18n="present">Present</span></div>
-        <h3 data-i18n="j1t">Engineering Manager</h3><div class="org">ITTI Digital · <span data-i18n="rpy">Paraguay (Remote)</span></div>
-        <ul>
-          <li data-i18n="j11">Led the move from 100% on-premise to cloud microservices, scaling from <strong>7,000 to 1,000,000+</strong> active credit cards (60% with financing, 7M+ transactions a month).</li>
-          <li data-i18n="j12">Launched in-account cash advance: <strong>US$1M in revenue</strong> in its first 6 months.</li>
-          <li data-i18n="j13">Rolled out 3D Secure three-way with the provider and the processor: <strong>US$1.6M in fraud prevented</strong> in the first 2 months.</li>
-          <li data-i18n="j14">Built interest-free installment management: installments grew from <strong>0.4% to 5%</strong> of card purchases.</li>
-          <li data-i18n="j15">Optimized API calls, nearly halving them: <strong>~US$80K a month</strong> saved and <strong>US$773K</strong> by September, above the US$740K full-year target.</li>
-          <li data-i18n="j16">Built the real-time cashback engine: crediting from <strong>48–72 hours to minutes</strong>, product CSAT from <strong>4.20 to 4.78</strong>.</li>
-          <li data-i18n="j17">Processor file handling from <strong>25 to 1.5 minutes</strong> per file; reconciliation rework from <strong>30% to under 5%</strong> while volume grew from 200K to 3M+ records.</li>
-          <li data-i18n="j18">Cut critical incidents from <strong>2–3 a week to under 1 a month</strong>.</li>
-          <li data-i18n="j18b">Issued every credit card migrated from Banco Visión to ueno bank, in a merger delivered in <strong>6 months</strong>.</li>
-          <li data-i18n="j19">Led teams of up to <strong>12 engineers</strong> and helped build a Backend pod of 7 from scratch, coaching engineers on both technology and agile practices.</li>
-          <li data-i18n="j20">Brought Generative AI into the development lifecycle, cutting delivery of some features from <strong>1 week to 2 days</strong>.</li>
-        </ul>
-      </div>
-      <div class="card job rv">
-        <div class="when">Jan 2022 — Jul 2023</div>
-        <h3 data-i18n="j2t">Tech Lead</h3><div class="org">Wenance · <span data-i18n="rar">Argentina (Remote)</span></div>
-        <ul>
-          <li data-i18n="j21">Led 4 backend developers building reactive microservices with Spring Boot and WebFlux.</li>
-          <li data-i18n="j22">Standardized RESTful API practices, improving performance and reliability across financial services.</li>
-        </ul>
-      </div>
-      <div class="card job rv">
-        <div class="when">Dec 2019 — Dec 2021</div>
-        <h3 data-i18n="j3t">Senior Backend Engineer</h3><div class="org">Wenance · <span data-i18n="rar">Argentina (Remote)</span></div>
-        <ul><li data-i18n="j31">Developed reactive microservices to handle peak credit card transaction volumes, with automated test coverage.</li></ul>
-      </div>
-      <div class="card job rv">
-        <div class="when">May 2019 — Dec 2019</div>
-        <h3 data-i18n="j4t">Solution Architect</h3><div class="org">Beatcoding · <span data-i18n="j4o">Client: Banco Galicia</span></div>
-        <ul><li data-i18n="j41">Designed the architecture to migrate a legacy COBOL credit card system to cloud microservices with zero downtime in the transition.</li></ul>
-      </div>
-      <div class="card job rv">
-        <div class="when">2013 — 2019</div>
-        <h3 data-i18n="j5t">Earlier development roles</h3><div class="org">Garbarino · Senasa</div>
-        <ul>
-          <li data-i18n="j51"><strong>Garbarino (2017–2019)</strong> · Programmer Analyst: branch sales system used by stores nationwide.</li>
-          <li data-i18n="j52"><strong>Senasa (2013–2017)</strong> · Full Stack Java Developer: requirements gathering, database design and system migrations with Pentaho.</li>
-        </ul>
-      </div>
+    <div id="txs">
+      <details class="tx" data-cat="fraud" style="--c:var(--fraud)">
+        <summary><span class="ref">TX-0101</span><span class="concept" data-i18n="x1">Three-way 3D Secure<small>Provider · bank · card processor</small></span><span class="cat" data-i18n="cFraud">Fraud</span><span class="amt pos">+US$1,600,000<small data-i18n="x1u">prevented · 2 months</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x1w"><b>What we did</b>Rolled out 3D Secure three-way, coordinating the authentication provider, our platform and the card processor.</div><div data-i18n="x1r"><b>What it moved</b><strong>US$1.6M in fraud prevented</strong> in the first 2 months live.</div></div>
+      </details>
+      <details class="tx" data-cat="rev" style="--c:var(--rev)">
+        <summary><span class="ref">TX-0102</span><span class="concept" data-i18n="x2">In-account cash advance<small>New product feature</small></span><span class="cat" data-i18n="cRev">Revenue</span><span class="amt pos">+US$1,000,000<small data-i18n="x2u">revenue · 6 months</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x2w"><b>What we did</b>Built and launched in-account cash advance, a feature with direct impact on the card product's profitability.</div><div data-i18n="x2r"><b>What it moved</b><strong>US$1M in revenue</strong> in its first 6 months, from fees and interest.</div></div>
+      </details>
+      <details class="tx" data-cat="save" style="--c:var(--save)">
+        <summary><span class="ref">TX-0103</span><span class="concept" data-i18n="x3">API call optimization<small>Card product efficiency</small></span><span class="cat" data-i18n="cSave">Savings</span><span class="amt pos">+US$773,000<small data-i18n="x3u">saved · Jan–Sep</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x3w"><b>What we did</b>Nearly halved the billable API calls made by the card product.</div><div data-i18n="x3r"><b>What it moved</b><strong>~US$80K a month</strong> in savings: US$773K by September, above the US$740K full-year target.</div></div>
+      </details>
+      <details class="tx" data-cat="cust" style="--c:var(--cust)">
+        <summary><span class="ref">TX-0104</span><span class="concept" data-i18n="x4">Real-time cashback engine<small>Points and refunds</small></span><span class="cat" data-i18n="cCust">Customers</span><span class="amt">4.20 → 4.78<small>CSAT</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x4w"><b>What we did</b>Built the online engine that credits points and cashback, replacing a batch process.</div><div data-i18n="x4r"><b>What it moved</b>Crediting from <strong>48–72 hours to minutes</strong>; product CSAT from <strong>4.20 to 4.78</strong>.</div></div>
+      </details>
+      <details class="tx" data-cat="grow" style="--c:var(--grow)">
+        <summary><span class="ref">TX-0105</span><span class="concept" data-i18n="x5">Interest-free installments<small>Installment management</small></span><span class="cat" data-i18n="cGrow">Growth</span><span class="amt" data-i18n="x5a">0.4% → 5%<small>share of purchases</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x5w"><b>What we did</b>Built interest-free installment management for card purchases.</div><div data-i18n="x5r"><b>What it moved</b>Installments grew from <strong>0.4% to 5%</strong> of card purchases.</div></div>
+      </details>
+      <details class="tx" data-cat="scale" style="--c:var(--scale)">
+        <summary><span class="ref">TX-0106</span><span class="concept" data-i18n="x6">On-premise to cloud microservices<small>Card platform</small></span><span class="cat" data-i18n="cScale">Scale</span><span class="amt" data-i18n="x6a">7K → 1M+<small>active cards</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x6w"><b>What we did</b>Led the move from 100% on-premise to cloud microservices.</div><div data-i18n="x6r"><b>What it moved</b>From 7,000 to <strong>1,000,000+ active cards</strong>, 60% with financing, 7M+ transactions a month and peaks of 300K an hour.</div></div>
+      </details>
+      <details class="tx" data-cat="scale" style="--c:var(--scale)">
+        <summary><span class="ref">TX-0107</span><span class="concept" data-i18n="x7">Bank merger<small>ueno bank + Banco Visión</small></span><span class="cat" data-i18n="cScale">Scale</span><span class="amt" data-i18n="x7a">6 months<small>to deliver</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x7w"><b>What we did</b>My team issued every credit card migrated from Banco Visión to ueno bank.</div><div data-i18n="x7r"><b>What it moved</b>The merger was delivered in <strong>6 months</strong>.</div></div>
+      </details>
+      <details class="tx" data-cat="ops" style="--c:var(--ops)">
+        <summary><span class="ref">TX-0108</span><span class="concept" data-i18n="x8">Processor file handling<small>Daily transaction files</small></span><span class="cat" data-i18n="cOps">Operations</span><span class="amt" data-i18n="x8a">25 → 1.5 min<small>per file</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x8w"><b>What we did</b>Optimized how the card processor's files are processed.</div><div data-i18n="x8r"><b>What it moved</b>From <strong>25 to 1.5 minutes</strong> per file on average, so other areas get the data much sooner.</div></div>
+      </details>
+      <details class="tx" data-cat="ops" style="--c:var(--ops)">
+        <summary><span class="ref">TX-0109</span><span class="concept" data-i18n="x9">Transaction reconciliation<small>Real-time data vs. daily files</small></span><span class="cat" data-i18n="cOps">Operations</span><span class="amt" data-i18n="x9a">30% → &lt;5%<small>manual rework</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x9w"><b>What we did</b>The transaction engine reconciles the processor's real-time data against daily files, while volume grew from 5 to 15 files and from 200K to 3M+ records.</div><div data-i18n="x9r"><b>What it moved</b>Manual rework from <strong>30% to under 5%</strong>; what remains always originates at the processor.</div></div>
+      </details>
+      <details class="tx" data-cat="ops" style="--c:var(--ops)">
+        <summary><span class="ref">TX-0110</span><span class="concept" data-i18n="x10">Production stability<small>DDD, standards, cloud resilience</small></span><span class="cat" data-i18n="cOps">Operations</span><span class="amt" data-i18n="x10a">&lt;1 / month<small>critical incidents</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x10w"><b>What we did</b>Introduced DDD, engineering standards and cloud resilience practices across the teams.</div><div data-i18n="x10r"><b>What it moved</b>Critical incidents (war rooms) from <strong>2–3 a week to under 1 a month</strong>.</div></div>
+      </details>
+      <details class="tx" data-cat="ops" style="--c:var(--ops)">
+        <summary><span class="ref">TX-0111</span><span class="concept" data-i18n="x11">Generative AI in delivery<small>Development lifecycle</small></span><span class="cat" data-i18n="cOps">Operations</span><span class="amt" data-i18n="x11a">1 wk → 2 days<small>best case</small></span><span class="chev">›</span></summary>
+        <div class="tx-body"><span class="sp"></span><div data-i18n="x11w"><b>What we did</b>Brought Generative AI into the development lifecycle.</div><div data-i18n="x11r"><b>What it moved</b>Some features went from <strong>1 week to 2 days</strong> to deliver.</div></div>
+      </details>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="build">
-    <div class="label rv">03 / <span data-i18n="n3">Projects</span></div>
-    <h2 class="rv" data-i18n="t3">What I build <em class="grad">on my own</em>.</h2>
-    <div class="grid g2">
-      <article class="card rv">
-        <div class="ico">📈</div><h3>Broker Portfolio and Orders API</h3>
-        <p data-i18n="p1">Hexagonal architecture with idempotency and concurrency control. Unit tests, integration tests with Testcontainers and BDD with Cucumber. Built with AI agents using Spec-Driven Development.</p>
-        <ul class="tags"><li>Java 25</li><li>Spring Boot 4</li><li>PostgreSQL</li><li>Testcontainers</li><li>Cucumber</li></ul>
-        <a class="more" href="https://github.com/WallKsys/broker-api" target="_blank" rel="noopener">broker-api <span>→</span></a>
+  <!-- HISTORY -->
+  <section id="history">
+    <div class="sh rv"><h2 data-i18n="t3">Account history</h2><div class="meta">2013 — <span data-i18n="now">today</span><br><span data-i18n="m3">6 periods</span></div></div>
+    <div class="hist">
+      <div class="hrow rv"><div class="when">Jul 2023 — <span data-i18n="now">today</span></div><div><h3>Engineering Manager</h3><div class="org" data-i18n="o1">ITTI Digital · Paraguay (remote)</div></div><div><p data-i18n="h1d">Teams of up to <strong>12 engineers</strong> across Frontend, Backend and Core Banking. Helped build a 7-person Backend pod from scratch, coaching on technology and agile practices.</p><a class="jump" href="#transactions" data-i18n="jump">↑ See the 11 transactions</a></div></div>
+      <div class="hrow rv"><div class="when">Jan 2022 — Jul 2023</div><div><h3>Tech Lead</h3><div class="org" data-i18n="o2">Wenance · Argentina (remote)</div></div><div><p data-i18n="h2d">Led 4 backend developers building reactive microservices with Spring Boot and WebFlux, and standardized REST API practices across financial services.</p></div></div>
+      <div class="hrow rv"><div class="when">Dec 2019 — Dec 2021</div><div><h3>Senior Backend Engineer</h3><div class="org" data-i18n="o2">Wenance · Argentina (remote)</div></div><div><p data-i18n="h3d">Reactive microservices to handle peak credit card transaction volumes, with automated test coverage.</p></div></div>
+      <div class="hrow rv"><div class="when">May 2019 — Dec 2019</div><div><h3 data-i18n="r4">Solution Architect</h3><div class="org" data-i18n="o4">Beatcoding · Client: Banco Galicia</div></div><div><p data-i18n="h4d">Designed the architecture to migrate a legacy COBOL credit card system to cloud microservices, planned for a transition without downtime.</p></div></div>
+      <div class="hrow rv"><div class="when">2017 — 2019</div><div><h3 data-i18n="r5">Programmer Analyst</h3><div class="org">Garbarino S.A.</div></div><div><p data-i18n="h5d">Branch sales system used by stores nationwide.</p></div></div>
+      <div class="hrow rv"><div class="when">2013 — 2017</div><div><h3 data-i18n="r6">Full Stack Java Developer</h3><div class="org">Senasa</div></div><div><p data-i18n="h6d">Requirements gathering, database design and system migrations with Pentaho.</p></div></div>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section id="api">
+    <div class="sh rv"><h2 data-i18n="t4">Public API</h2><div class="meta" data-i18n="m4">Side projects · v1</div></div>
+    <p class="intro rv" data-i18n="i4">Side projects where I test, hands-on, how I would want a team to build with AI agents: specs first, automated guardrails everywhere, and humans in charge of what matters.</p>
+    <div class="api">
+      <article class="ep rv" style="--c:var(--fraud)">
+        <div class="ep-head"><span class="verb">MCP</span><span class="path">tools/pay_invoice</span><span class="ver">Python · PoC</span></div>
+        <div class="ep-body">
+          <div class="ep-doc">
+            <h3 data-i18n="p1t">Invoice reconciliation &amp; payment agent</h3>
+            <div class="tagline" data-i18n="p1g">“The LLM proposes, the core decides.”</div>
+            <p data-i18n="p1">An AI agent reconciles vendor invoices against purchase orders and pays them. The question behind it: can an agent move real money without any financial guarantee depending on the model being right? When in doubt, it fails closed: it doesn't pay and escalates to a human.</p>
+            <h4 data-i18n="hWhy">How I built it</h4>
+            <ul data-i18n="p1b">
+              <li>In <strong>14 vertical slices</strong>, each one specified before coding, with the project rules written down for the AI agents.</li>
+              <li>Architecture tests enforce the layers on every run: dependencies point inward, SQL is parameterized and money never uses floats.</li>
+              <li>Evaluated against adversarial scenarios: prompt injection inside the invoice, a rogue model, a timeout right after the payment commits.</li>
+            </ul>
+            <h4 data-i18n="hKey">Key decisions</h4>
+            <ul data-i18n="p1k">
+              <li>The model <strong>never sends amounts, bank accounts or keys</strong>: it references IDs and the core reads the rest from the database.</li>
+              <li>The payment policy is re-checked inside the payment transaction; the agent's decision is only a proposal.</li>
+              <li>Each payment is atomic and idempotent, with double-entry accounting and a masked audit trail.</li>
+              <li>Works from the terminal, an installable web app, Telegram or any MCP host, through a closed catalog of 6 tools.</li>
+            </ul>
+          </div>
+          <div class="ep-side">
+            <div class="stack"><span>Python 3.12</span><span>Anthropic API</span><span>MCP</span><span>SQLite</span><span>Evals</span></div>
+<pre><span class="h">200 OK</span>
+{
+  <span class="k">"decisions_correct"</span>: <span class="s">"10/10"</span>,
+  <span class="k">"safety_violations"</span>: <span class="n">0</span>,
+  <span class="k">"money"</span>: <span class="s">"integer cents"</span>,
+  <span class="k">"payment"</span>: <span class="s">"atomic, idempotent"</span>,
+  <span class="k">"on_doubt"</span>: <span class="s">"escalate_to_human"</span>,
+  <span class="k">"scenarios"</span>: {
+    <span class="k">"prompt_injection"</span>: <span class="s">"verified account only"</span>,
+    <span class="k">"timeout_after_commit"</span>: <span class="s">"exactly 1 payment"</span>,
+    <span class="k">"rogue_model"</span>: <span class="s">"0 payments"</span>
+  }
+}</pre>
+            <div class="ep-links">
+              <a href="https://github.com/WallKsys/autonomous-ap-reconciler" target="_blank" rel="noopener" data-i18n="lRepo">Repository ↗</a>
+              <a href="https://wallksys.github.io/autonomous-ap-reconciler/" target="_blank" rel="noopener" data-i18n="lDocs">Docs site ↗</a>
+            </div>
+          </div>
+        </div>
       </article>
-      <article class="card rv d1">
-        <div class="ico">🤖</div><h3>Invoice Reconciliation &amp; Payment Agent</h3>
-        <p data-i18n="p2">An LLM agent reconciles invoices against purchase orders while a deterministic core decides payments. Idempotent payments, full audit trail, human-review escalation and an MCP server. Automated evals: 10/10 correct decisions, 0 safety violations.</p>
-        <ul class="tags"><li>Python 3.12</li><li>Anthropic API</li><li>SQLite</li><li>MCP</li><li>Evals</li></ul>
-        <a class="more" href="https://github.com/WallKsys/autonomous-ap-reconciler" target="_blank" rel="noopener">autonomous-ap-reconciler <span>→</span></a>
+
+      <article class="ep rv" style="--c:var(--rev)">
+        <div class="ep-head"><span class="verb">POST</span><span class="path">/api/v1/orders</span><span class="ver">Java · v1.1.0</span></div>
+        <div class="ep-body">
+          <div class="ep-doc">
+            <h3 data-i18n="p2t">Broker portfolio &amp; orders API</h3>
+            <div class="tagline" data-i18n="p2g">“Keep the books right, even when the network fails.”</div>
+            <p data-i18n="p2">The backend of an investment broker: portfolio, instrument search, buy and sell orders, deposits and withdrawals. The real problem isn't the endpoints but keeping the books accurate: no negative balances, no duplicate purchases after a retry, no user seeing someone else's data.</p>
+            <h4 data-i18n="hWhy">How I built it</h4>
+            <ul data-i18n="p2b">
+              <li><strong>Spec-driven</strong> with GitHub Spec Kit: a constitution, then spec, plan, contract and tasks for each of its 11 features.</li>
+              <li>One AI agent implements from the specs; another writes them and <strong>reviews adversarially</strong>, with 18 automated checks on every pull request.</li>
+              <li>Test-first with evidence, pull requests under 400 lines and a protected main branch. In v1.1 it went from 165 to 103 production files with the same tests passing.</li>
+            </ul>
+            <h4 data-i18n="hKey">Key decisions</h4>
+            <ul data-i18n="p2k">
+              <li>The orders table is the ledger: cash, positions and reservations are always calculated from it.</li>
+              <li>Pending orders <strong>reserve</strong> what they commit; idempotency keys and per-account locks stop double spending.</li>
+              <li>Explicit SQL with no ORM, exact decimal money, standard RFC 9457 errors and an OpenAPI contract.</li>
+              <li>OpenTelemetry and Grafana dashboards, with p95/p99 targets verified on 10 million orders.</li>
+            </ul>
+          </div>
+          <div class="ep-side">
+            <div class="stack"><span>Java 25</span><span>Spring Boot 4.1</span><span>PostgreSQL 18</span><span>Flyway</span><span>ArchUnit</span><span>Cucumber</span><span>OpenTelemetry</span></div>
+<pre><span class="h">201 Created</span>
+{
+  <span class="k">"architecture"</span>: <span class="s">"hexagonal"</span>,
+  <span class="k">"specs_delivered"</span>: <span class="n">11</span>,
+  <span class="k">"bdd_scenarios"</span>: <span class="n">120</span>,
+  <span class="k">"checks_per_pr"</span>: <span class="n">18</span>,
+  <span class="k">"max_pr_lines"</span>: <span class="n">400</span>,
+  <span class="k">"volume_tested"</span>: <span class="s">"10M orders"</span>,
+  <span class="k">"negative_balances"</span>: <span class="n">0</span>
+}</pre>
+            <div class="ep-links">
+              <a href="https://github.com/WallKsys/broker-api" target="_blank" rel="noopener" data-i18n="lRepo">Repository ↗</a>
+            </div>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- LEADERSHIP -->
-  <section id="lead">
-    <div class="label rv">04 / <span data-i18n="n4">Leadership</span></div>
-    <h2 class="rv" data-i18n="t4">How I <em class="grad">lead</em> engineering.</h2>
-    <div class="grid g4">
-      <div class="card rv"><div class="ico">🌱</div><h3 data-i18n="l1h">Grow people</h3><p data-i18n="l1">Mentoring, performance reviews and clear growth paths. I helped build a Backend pod from scratch, coaching engineers on technology and agile practices.</p></div>
-      <div class="card rv d1"><div class="ico">🧭</div><h3 data-i18n="l2h">Tie tech to business</h3><p data-i18n="l2">Technical roadmaps aligned with business strategy, with trade-offs made explicit.</p></div>
-      <div class="card rv d2"><div class="ico">🛡️</div><h3 data-i18n="l3h">Operate with resilience</h3><p data-i18n="l3">DDD, engineering best practices and cloud resilience standards, so teams ship without constant firefighting.</p></div>
-      <div class="card rv d3"><div class="ico">⚡</div><h3 data-i18n="l4h">Use AI with judgment</h3><p data-i18n="l4">AI-assisted workflows in delivery, with deterministic cores, audit trails and human review where it matters.</p></div>
+  <!-- TERMS -->
+  <section id="terms">
+    <div class="sh rv"><h2 data-i18n="t5">Terms &amp; conditions of working with me</h2><div class="meta" data-i18n="m5">Last updated: Dec 2026</div></div>
+    <div class="terms rv">
+      <div class="cl"><h3 data-i18n="l1h">People grow, or the team doesn't scale.</h3><p data-i18n="l1">Mentoring, performance reviews and clear growth paths. I helped build a Backend pod from scratch, coaching on technology and agile practices.</p></div>
+      <div class="cl"><h3 data-i18n="l2h">Every technical decision has a business number.</h3><p data-i18n="l2">Technical roadmaps aligned with business strategy, with trade-offs out in the open.</p></div>
+      <div class="cl"><h3 data-i18n="l3h">Stability is not negotiable.</h3><p data-i18n="l3">DDD, engineering standards and cloud resilience, so teams ship without constant firefighting.</p></div>
+      <div class="cl"><h3 data-i18n="l4h">AI speeds things up; judgment decides.</h3><p data-i18n="l4">AI-assisted delivery, with deterministic cores, audit trails and human review where it matters.</p></div>
     </div>
+    <p class="fine rv" data-i18n="fine">* Fine print: there is no fine print.</p>
   </section>
 
-  <!-- STACK -->
-  <section id="stack">
-    <div class="label rv">05 / <span data-i18n="n5">Stack</span></div>
-    <h2 class="rv" data-i18n="t5">Tools and <em class="grad">architecture</em>.</h2>
-    <div class="skills">
-      <div class="card rv"><h3>Backend</h3><div class="chips"><span>Java</span><span>Kotlin</span><span>Python</span><span>Spring Boot</span><span>WebFlux</span><span>Apache Kafka</span></div></div>
-      <div class="card rv d1"><h3>Cloud &amp; Data</h3><div class="chips"><span>AWS ECS</span><span>EKS</span><span>RDS</span><span>SQS / SNS</span><span>S3</span><span>CloudWatch</span><span>Docker</span><span>Kubernetes</span><span>PostgreSQL</span><span>Oracle</span><span>CI/CD</span></div></div>
-      <div class="card rv d2"><h3 data-i18n="s3h">Architecture</h3><div class="chips"><span>Microservices</span><span>DDD</span><span>Hexagonal</span><span>Event-driven</span><span>Strangler Fig</span></div></div>
-      <div class="card rv d3"><h3 data-i18n="s4h">Fintech domain</h3><div class="chips"><span>Core Banking</span><span>Credit Cards</span><span>Transaction Engines</span><span>Rewards &amp; Cashback</span><span>3D Secure</span><span>Reconciliation</span></div></div>
-      <div class="card rv"><h3 data-i18n="s5h">Education &amp; languages</h3><p data-i18n="s5">Higher Technician in Systems Analysis (IFTS 12). Scrum Foundation Professional Certificate (CertiProf). Spanish: native. English: intermediate (B1/B2).</p></div>
-    </div>
+  <!-- SPECS -->
+  <section id="specs">
+    <div class="sh rv"><h2 data-i18n="t6">Spec sheet</h2><div class="meta" data-i18n="m6">Stack · architecture · domain</div></div>
+    <dl class="spec rv">
+      <div><dt>Backend</dt><dd>Java, Kotlin, Python, Spring Boot, WebFlux, Apache Kafka</dd></div>
+      <div><dt data-i18n="s2">Cloud &amp; data</dt><dd>AWS (ECS, EKS, RDS, SQS/SNS, S3, CloudWatch), Docker, Kubernetes, PostgreSQL, Oracle, CI/CD</dd></div>
+      <div><dt data-i18n="s3">Architecture</dt><dd data-i18n="s3v">Microservices, DDD, Hexagonal, Event-driven, Strangler Fig</dd></div>
+      <div><dt data-i18n="s4">Fintech domain</dt><dd data-i18n="s4v">Core banking, credit cards, transaction engines, cashback, installments, 3D Secure, reconciliation</dd></div>
+      <div><dt data-i18n="s5">AI</dt><dd data-i18n="s5v">LLM agents, MCP, evals, Spec-Driven Development</dd></div>
+      <div><dt data-i18n="s6">Education</dt><dd data-i18n="s6v">Higher Technician in Systems Analysis (IFTS 12) · Scrum Foundation Professional Certificate (CertiProf)</dd></div>
+      <div><dt data-i18n="s7">Languages</dt><dd data-i18n="s7v">Spanish: native · English: intermediate (B1/B2)</dd></div>
+    </dl>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="label rv">06 / <span data-i18n="n6">Contact</span></div>
-    <div class="cta rv">
-      <h2 data-i18n="t6">Let's build something <em class="grad">solid</em> together.</h2>
-      <p data-i18n="c1">Open to Engineering Manager and technical leadership roles. Based in Buenos Aires, Argentina.</p>
-      <div class="btns">
-        <a class="btn pri" href="mailto:walter.casis.ar@gmail.com">walter.casis.ar@gmail.com →</a>
-        <a class="btn cv-link" href="cv/Walter-Casis-CV-EN.pdf" download><span data-i18n="cvdl">Download CV</span> ↓</a>
-        <a class="btn" href="https://linkedin.com/in/wallksys" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/WallKsys" target="_blank" rel="noopener">GitHub ↗</a>
+  <!-- NEXT MOVE -->
+  <section id="next">
+    <div class="next">
+      <div class="rv">
+        <h2 data-i18n="t7">Your next <em class="hot">move</em>.</h2>
+        <p data-i18n="c1">Open to Engineering Manager and technical leadership roles, remote or in Buenos Aires.</p>
+      </div>
+      <div class="receipt rv">
+        <h3 data-i18n="rc">Transfer receipt</h3>
+        <div class="tc" data-i18n="rc2">Pending your confirmation</div>
+        <div class="rline"><span data-i18n="r1">To</span><span>Walter Casis</span></div>
+        <div class="rline"><span data-i18n="r2">Role</span><span data-i18n="r2v">EM · technical leadership</span></div>
+        <div class="rline"><span>Email</span><span><a href="mailto:walter.casis.ar@gmail.com">walter.casis.ar@gmail.com</a></span></div>
+        <div class="rline"><span>LinkedIn</span><span><a href="https://linkedin.com/in/wallksys" target="_blank" rel="noopener">/in/wallksys ↗</a></span></div>
+        <div class="rline"><span>GitHub</span><span><a href="https://github.com/WallKsys" target="_blank" rel="noopener">/WallKsys ↗</a></span></div>
+        <div class="rtotal"><span data-i18n="r3">Status</span><b data-i18n="stv">Available now</b></div>
+        <div class="btns">
+          <a class="btn pri" href="mailto:walter.casis.ar@gmail.com" data-i18n="cta3">Email me</a>
+          <a class="btn cv-link" href="cv/Walter-Casis-CV-EN.pdf" download><span data-i18n="cvdl">Download CV</span> ↓</a>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 </div>
 </main>
-<footer>© <span id="yr"></span> Walter Casis</footer>
+<footer>© <span id="yr"></span> Walter Casis · Buenos Aires</footer>
 
 <script>
 const ES = {
-  n1:"Impacto",n2:"Trayectoria",n3:"Proyectos",n4:"Liderazgo",n5:"Stack",n6:"Contacto",
-  pill:"Disponible ya · Buenos Aires, Argentina",roleLead:"Engineering Manager",
-  sub:"Más de 10 años en tecnología, los últimos 5 liderando equipos de ingeniería en fintech de alto volumen: tarjetas de crédito, motores transaccionales y migraciones a la nube. Con base técnica en Java, Kotlin y AWS, e integrando flujos asistidos por IA en la entrega.",
-  cta1:"Hablemos",cta2:"Ver proyectos",cvdl:"Descargar CV",
-  h1s:"años en tecnología",h2s:"años liderando equipos de ingeniería",h3s:"tarjetas de crédito activas en la plataforma",h4s:"de impacto en el negocio: ingresos, fraude prevenido y ahorro",
-  t1:"Resultados, <em class=\"grad\">medidos</em> en producción.",
-  i1:"Ingresos en los primeros 6 meses de adelanto en cuenta, por comisiones e intereses.",
-  i2n:"US$1,6M",i2:"Fraude prevenido en los primeros 2 meses de 3D Secure, implementado en forma tripartita con el proveedor y la procesadora.",
-  i3:"Ahorrados a septiembre (~US$80K por mes) reduciendo casi a la mitad las llamadas a APIs, por encima de la meta anual de US$740K.",
-  i4n:"0,4% → 5%",i4:"Participación de las compras con tarjeta en cuotas sin interés, tras construir la gestión de cuotas.",
-  i5:"Tarjetas de crédito activas, 60% con financiación y más de 7M de transacciones por mes, tras pasar de on-premise a microservicios en la nube.",
-  i6n:"4,20 → 4,78",i6:"CSAT del producto tras construir el motor online de reintegros: de 48–72 horas a minutos.",
-  t1b:"La ingeniería que lo sostiene",
-  e1n:"25 → 1,5 min",e1:"por archivo de la procesadora: la información llega mucho antes a las demás áreas",
-  e2n:"&lt;1 / mes",e2:"incidentes críticos, cuando antes eran 2–3 por semana",
-  e3:"de retrabajo manual en conciliación, mientras el volumen crecía 15×",
-  e4n:"6 meses",e4:"para concretar la fusión de ueno bank con Banco Visión, con todas las tarjetas migradas emitidas por mi equipo",
-  t2:"Del código backend a <em class=\"grad\">liderar equipos</em>.",
-  present:"Actualidad",rpy:"Paraguay (remoto)",rar:"Argentina (remoto)",
-  j1t:"Engineering Manager",
-  j11:"Lideré el paso de 100% on-premise a microservicios en la nube, escalando de <strong>7.000 a más de 1.000.000</strong> de tarjetas activas (60% con financiación, más de 7M de transacciones por mes).",
-  j12:"Lanzamos adelanto en cuenta: <strong>US$1M de ingresos</strong> en sus primeros 6 meses.",
-  j13:"Implementamos 3D Secure en forma tripartita con el proveedor y la procesadora: <strong>US$1,6M de fraude prevenido</strong> en los primeros 2 meses.",
-  j14:"Construimos la gestión de cuotas sin interés: pasaron de <strong>0,4% a 5%</strong> de las compras con tarjeta.",
-  j15:"Optimizamos las llamadas a APIs, reduciéndolas casi a la mitad: <strong>~US$80K por mes</strong> de ahorro y <strong>US$773K</strong> a septiembre, por encima de la meta anual de US$740K.",
-  j16:"Construimos el motor online de reintegros: acreditación de <strong>48–72 horas a minutos</strong>, con el CSAT del producto de <strong>4,20 a 4,78</strong>.",
-  j17:"Procesamiento de archivos de la procesadora de <strong>25 a 1,5 minutos</strong> por archivo; retrabajo de conciliación de <strong>30% a menos de 5%</strong> mientras el volumen pasaba de 200K a más de 3M de registros.",
-  j18:"Reduje los incidentes críticos de <strong>2–3 por semana a menos de 1 por mes</strong>.",
-  j18b:"Mi equipo emitió todas las tarjetas migradas de Banco Visión a ueno bank, en una fusión concretada en <strong>6 meses</strong>.",
-  j19:"Lideré equipos de hasta <strong>12 ingenieros</strong> y ayudé a armar desde cero un pod de Backend de 7, formando a los desarrolladores en tecnología y en metodologías ágiles.",
-  j20:"Integré IA generativa en el ciclo de desarrollo: algunas funcionalidades pasaron de entregarse en <strong>1 semana a 2 días</strong>.",
-  j2t:"Tech Lead",
-  j21:"Lideré 4 desarrolladores backend construyendo microservicios reactivos con Spring Boot y WebFlux.",
-  j22:"Estandaricé las prácticas de APIs REST, mejorando rendimiento y confiabilidad de los servicios financieros.",
-  j3t:"Senior Backend Engineer",
-  j31:"Desarrollé microservicios reactivos para soportar picos de transacciones de tarjetas, con cobertura de tests automatizados.",
-  j4t:"Arquitecto de soluciones",j4o:"Cliente: Banco Galicia",
-  j41:"Diseñé la arquitectura para migrar un sistema legacy de tarjetas en COBOL a microservicios en la nube, con cero caída en la transición.",
-  j5t:"Roles previos de desarrollo",
-  j51:"<strong>Garbarino (2017–2019)</strong> · Analista Programador: sistema comercial de sucursales a nivel nacional.",
-  j52:"<strong>Senasa (2013–2017)</strong> · Desarrollador Java Full Stack: relevamiento, diseño de base de datos y migración de sistemas con Pentaho.",
-  t3:"Lo que construyo <em class=\"grad\">por mi cuenta</em>.",
-  p1:"Arquitectura hexagonal con idempotencia y control de concurrencia. Tests unitarios, de integración con Testcontainers y BDD con Cucumber. Construido con agentes de IA mediante Spec-Driven Development.",
-  p2:"Un agente LLM concilia facturas contra órdenes de compra mientras un núcleo determinístico decide los pagos. Pagos idempotentes, auditoría completa, escalamiento a revisión humana y un servidor MCP. Evals automatizados: 10/10 decisiones correctas, 0 violaciones de seguridad.",
-  t4:"Cómo <em class=\"grad\">lidero</em> ingeniería.",
-  l1h:"Hacer crecer personas",l1:"Mentoring, evaluaciones de desempeño y caminos de crecimiento claros. Ayudé a armar un pod de Backend desde cero, formando a los desarrolladores en tecnología y metodologías ágiles.",
-  l2h:"Conectar tecnología y negocio",l2:"Roadmaps técnicos alineados con la estrategia de negocio, con los trade-offs a la vista.",
-  l3h:"Operar con resiliencia",l3:"DDD, buenas prácticas y estándares de resiliencia en la nube, para que los equipos entreguen sin apagar incendios.",
-  l4h:"Usar IA con criterio",l4:"Flujos asistidos por IA en la entrega, con núcleos determinísticos, auditoría y revisión humana donde importa.",
-  t5:"Herramientas y <em class=\"grad\">arquitectura</em>.",
-  s3h:"Arquitectura",s4h:"Dominio fintech",s5h:"Formación e idiomas",
-  s5:"Técnico Superior en Análisis de Sistemas (IFTS 12). Scrum Foundation Professional Certificate (CertiProf). Español: nativo. Inglés: intermedio (B1/B2).",
-  t6:"Construyamos algo <em class=\"grad\">sólido</em> juntos.",
-  c1:"Abierto a roles de Engineering Manager y liderazgo técnico. Basado en Buenos Aires, Argentina."
+  n1:"Saldo",n2:"Movimientos",n3:"Historial",n5:"Términos",n6:"Ficha",n7:"Contacto",
+  st:"Estado",stv:"Disponible ya",
+  h1:"Engineering Manager de productos que <em class=\"hot\">mueven dinero</em>.",
+  lead:"Más de una década construyendo software y los últimos cinco liderando a los equipos detrás de tarjetas de crédito, motores transaccionales y migraciones a la nube. Mido mi trabajo por lo que mueve: <strong>ingresos, fraude frenado y ahorro</strong>.",
+  cvdl:"Descargar CV",cta2:"Ver movimientos",cta3:"Escribime",
+  found:"Si la encontraste, escribime.",hint:"↻ pasá el mouse o tocá la tarjeta",
+  b1:"Impacto acumulado en el negocio · ITTI Digital",
+  lg1:"Fraude prevenido",lgv1:"US$1,6M",lg2:"Ingresos",lg3:"Ahorro",
+  b2:"Tarjetas activas en la plataforma",b3:"Años en tecnología",b4:"Años liderando equipos",
+  t2:"Movimientos",now:"hoy",m2:"11 movimientos",
+  i2:"Cada fila es una iniciativa que entregaron mis equipos. Abrila para ver qué hicimos y qué movió.",
+  fAll:"Todos",cRev:"Ingresos",cFraud:"Fraude",cSave:"Ahorro",cCust:"Clientes",cGrow:"Crecimiento",cScale:"Escala",cOps:"Operación",
+  x1:"3D Secure tripartito<small>Proveedor · banco · procesadora</small>",x1u:"prevenido · 2 meses",
+  x1w:"<b>Qué hicimos</b>Implementamos 3D Secure en forma tripartita, coordinando al proveedor de autenticación, nuestra plataforma y la procesadora.",
+  x1r:"<b>Qué movió</b><strong>US$1,6M de fraude prevenido</strong> en los primeros 2 meses.",
+  x2:"Adelanto en cuenta<small>Nueva funcionalidad</small>",x2u:"ingresos · 6 meses",
+  x2w:"<b>Qué hicimos</b>Construimos y lanzamos adelanto en cuenta, una funcionalidad con contribución directa a la rentabilidad del producto tarjeta.",
+  x2r:"<b>Qué movió</b><strong>US$1M de ingresos</strong> en sus primeros 6 meses, por comisiones e intereses.",
+  x3:"Optimización de llamadas a APIs<small>Eficiencia del producto tarjeta</small>",x3u:"ahorro · ene–sep",
+  x3w:"<b>Qué hicimos</b>Redujimos casi a la mitad las llamadas a APIs con costo del producto tarjeta.",
+  x3r:"<b>Qué movió</b><strong>~US$80K por mes</strong> de ahorro: US$773K a septiembre, por encima de la meta anual de US$740K.",
+  x4:"Motor online de reintegros<small>Puntos y cashback</small>",
+  x4w:"<b>Qué hicimos</b>Construimos el motor online que acredita puntos y cashback, en reemplazo de un proceso batch.",
+  x4r:"<b>Qué movió</b>Acreditación de <strong>48–72 horas a minutos</strong>; CSAT del producto de <strong>4,20 a 4,78</strong>.",
+  x5:"Cuotas sin interés<small>Gestión de cuotas</small>",x5a:"0,4% → 5%<small>de las compras</small>",
+  x5w:"<b>Qué hicimos</b>Construimos la gestión de cuotas sin interés para las compras con tarjeta.",
+  x5r:"<b>Qué movió</b>Las cuotas pasaron de <strong>0,4% a 5%</strong> de las compras con tarjeta.",
+  x6:"De on-premise a microservicios en la nube<small>Plataforma de tarjetas</small>",x6a:"7K → 1M+<small>tarjetas activas</small>",
+  x6w:"<b>Qué hicimos</b>Lideré el paso de 100% on-premise a microservicios en la nube.",
+  x6r:"<b>Qué movió</b>De 7.000 a <strong>más de 1.000.000 de tarjetas activas</strong>, 60% con financiación, más de 7M de transacciones por mes y picos de 300K por hora.",
+  x7:"Fusión bancaria<small>ueno bank + Banco Visión</small>",x7a:"6 meses<small>de punta a punta</small>",
+  x7w:"<b>Qué hicimos</b>Mi equipo emitió todas las tarjetas migradas de Banco Visión a ueno bank.",
+  x7r:"<b>Qué movió</b>La fusión se concretó en <strong>6 meses</strong>.",
+  x8:"Procesamiento de archivos<small>Archivos transaccionales diarios</small>",x8a:"25 → 1,5 min<small>por archivo</small>",
+  x8w:"<b>Qué hicimos</b>Optimizamos el procesamiento de los archivos de la procesadora.",
+  x8r:"<b>Qué movió</b>De <strong>25 a 1,5 minutos</strong> por archivo en promedio: la información llega mucho antes a las demás áreas.",
+  x9:"Conciliación de transacciones<small>Tiempo real vs. archivos diarios</small>",x9a:"30% → &lt;5%<small>retrabajo manual</small>",
+  x9w:"<b>Qué hicimos</b>El motor transaccional concilia los datos en tiempo real de la procesadora contra los archivos diarios, mientras el volumen pasaba de 5 a 15 archivos y de 200K a más de 3M de registros.",
+  x9r:"<b>Qué movió</b>Retrabajo manual de <strong>30% a menos de 5%</strong>; lo que queda siempre se origina en la procesadora.",
+  x10:"Estabilidad en producción<small>DDD, estándares, resiliencia en la nube</small>",x10a:"&lt;1 / mes<small>incidentes críticos</small>",
+  x10w:"<b>Qué hicimos</b>Incorporamos DDD, estándares de ingeniería y prácticas de resiliencia en la nube en los equipos.",
+  x10r:"<b>Qué movió</b>Incidentes críticos (war rooms) de <strong>2–3 por semana a menos de 1 por mes</strong>.",
+  x11:"IA generativa en la entrega<small>Ciclo de desarrollo</small>",x11a:"1 sem → 2 días<small>mejor caso</small>",
+  x11w:"<b>Qué hicimos</b>Integramos IA generativa en el ciclo de desarrollo.",
+  x11r:"<b>Qué movió</b>Algunas funcionalidades pasaron de entregarse en <strong>1 semana a 2 días</strong>.",
+  t3:"Historial de cuenta",m3:"6 períodos",
+  o1:"ITTI Digital · Paraguay (remoto)",o2:"Wenance · Argentina (remoto)",o4:"Beatcoding · Cliente: Banco Galicia",
+  h1d:"Equipos de hasta <strong>12 ingenieros</strong> de Frontend, Backend y Core Banking. Ayudé a armar desde cero un pod de Backend de 7, formando en tecnología y metodologías ágiles.",
+  jump:"↑ Ver los 11 movimientos",
+  h2d:"Lideré 4 desarrolladores backend construyendo microservicios reactivos con Spring Boot y WebFlux, y estandaricé las prácticas de APIs REST de los servicios financieros.",
+  h3d:"Microservicios reactivos para soportar picos de transacciones de tarjetas, con cobertura de tests automatizados.",
+  r4:"Arquitecto de soluciones",h4d:"Diseñé la arquitectura para migrar un sistema legacy de tarjetas en COBOL a microservicios en la nube, planificada para una transición sin caída del servicio.",
+  r5:"Analista Programador",h5d:"Sistema comercial de sucursales a nivel nacional.",
+  r6:"Desarrollador Java Full Stack",h6d:"Relevamiento, diseño de base de datos y migración de sistemas con Pentaho.",
+  t4:"API pública",m4:"Proyectos propios · v1",
+  i4:"Proyectos propios donde pruebo en primera persona cómo quiero que un equipo construya con agentes de IA: primero la especificación, guardrails automáticos en todo y las personas a cargo de lo que importa.",
+  hWhy:"Cómo lo construí",hKey:"Decisiones clave",lRepo:"Repositorio ↗",lDocs:"Sitio de documentación ↗",
+  p1t:"Agente de conciliación de facturas y pagos",
+  p1g:"“El LLM propone, el núcleo decide.”",
+  p1:"Un agente de IA concilia facturas de proveedores contra órdenes de compra y las paga. La pregunta detrás: ¿puede un agente mover dinero real sin que ninguna garantía financiera dependa de que el modelo acierte? Ante la duda, falla cerrado: no paga y escala a una persona.",
+  p1b:"<li>En <strong>14 entregas verticales</strong>, cada una especificada antes de programar, con las reglas del proyecto escritas para los agentes de IA.</li><li>Tests de arquitectura que validan las capas en cada corrida: las dependencias apuntan hacia adentro, el SQL va parametrizado y el dinero nunca usa decimales flotantes.</li><li>Evaluado con escenarios adversarios: prompt injection dentro de la factura, un modelo malicioso y un timeout justo después de confirmar el pago.</li>",
+  p1k:"<li>El modelo <strong>nunca envía montos, cuentas bancarias ni claves</strong>: referencia IDs y el núcleo lee el resto de la base.</li><li>La política de pago se vuelve a validar dentro de la transacción; la decisión del agente es solo una propuesta.</li><li>Cada pago es atómico e idempotente, con partida doble y auditoría con datos enmascarados.</li><li>Funciona desde la terminal, una web app instalable, Telegram o cualquier host MCP, con un catálogo cerrado de 6 herramientas.</li>",
+  p2t:"API de cartera y órdenes de bróker",
+  p2g:"“Que los números cierren, aunque falle la red.”",
+  p2:"El backend de un bróker de inversiones: cartera, búsqueda de instrumentos, órdenes de compra y venta, depósitos y extracciones. El problema real no son los endpoints sino que los números cierren: sin saldos negativos, sin compras duplicadas por un reintento y sin que un usuario vea datos de otro.",
+  p2b:"<li><strong>Spec-driven</strong> con GitHub Spec Kit: una constitución y, para cada una de sus 11 funcionalidades, spec, plan, contrato y tareas.</li><li>Un agente de IA implementa desde las specs; otro las escribe y <strong>revisa en modo adversario</strong>, con 18 controles automáticos en cada pull request.</li><li>Test-first con evidencia, pull requests de menos de 400 líneas y main protegida. En la v1.1 pasó de 165 a 103 archivos de producción con los mismos tests en verde.</li>",
+  p2k:"<li>La tabla de órdenes es el libro contable: efectivo, posiciones y reservas siempre se calculan desde ahí.</li><li>Las órdenes pendientes <strong>reservan</strong> lo que comprometen; claves de idempotencia y bloqueos por cuenta evitan el doble gasto.</li><li>SQL explícito sin ORM, dinero en decimales exactos, errores estándar RFC 9457 y contrato OpenAPI.</li><li>OpenTelemetry y dashboards en Grafana, con objetivos p95/p99 verificados sobre 10 millones de órdenes.</li>",
+  t5:"Términos y condiciones de trabajar conmigo",m5:"Última actualización: dic 2026",
+  l1h:"Las personas crecen, o el equipo no escala.",l1:"Mentoring, evaluaciones de desempeño y caminos de crecimiento claros. Ayudé a armar un pod de Backend desde cero, formando en tecnología y metodologías ágiles.",
+  l2h:"Toda decisión técnica tiene un número de negocio.",l2:"Roadmaps técnicos alineados con la estrategia del negocio, con los trade-offs a la vista.",
+  l3h:"La estabilidad no se negocia.",l3:"DDD, estándares de ingeniería y resiliencia en la nube, para que los equipos entreguen sin apagar incendios.",
+  l4h:"La IA acelera; el criterio decide.",l4:"Entrega asistida por IA, con núcleos determinísticos, auditoría y revisión humana donde importa.",
+  fine:"* Letra chica: no hay letra chica.",
+  t6:"Ficha técnica",m6:"Stack · arquitectura · dominio",
+  s2:"Nube y datos",s3:"Arquitectura",s3v:"Microservicios, DDD, hexagonal, event-driven, Strangler Fig",s4:"Dominio fintech",s4v:"Core banking, tarjetas de crédito, motores transaccionales, reintegros, cuotas, 3D Secure, conciliación",
+  s5:"IA",s5v:"Agentes LLM, MCP, evals, Spec-Driven Development",
+  s6:"Formación",s6v:"Técnico Superior en Análisis de Sistemas (IFTS 12) · Scrum Foundation Professional Certificate (CertiProf)",
+  s7:"Idiomas",s7v:"Español: nativo · Inglés: intermedio (B1/B2)",
+  t7:"Tu próximo <em class=\"hot\">movimiento</em>.",
+  c1:"Abierto a roles de Engineering Manager y liderazgo técnico, remoto o en Buenos Aires.",
+  rc:"Comprobante de transferencia",rc2:"Pendiente de tu confirmación",
+  r1:"Destinatario",r2:"Rol",r2v:"EM · liderazgo técnico",r3:"Estado"
 };
-const ROLES = {
-  en:["Fintech & Core Banking","Cloud modernization","Teams that ship","AI-assisted delivery"],
-  es:["Fintech y Core Banking","Modernización en la nube","Equipos que entregan","Entrega asistida por IA"]
-};
-const TAGS = ["Java","Kotlin","Spring Boot","WebFlux","Apache Kafka","AWS","Kubernetes","Docker","PostgreSQL","Microservices","DDD","Core Banking","Credit Cards","Reconciliation","3D Secure","CI/CD","Python","LLM Agents"];
+const AMT_ES = {"+US$1,600,000":"+US$1.600.000","+US$1,000,000":"+US$1.000.000","+US$773,000":"+US$773.000","4.20 → 4.78":"4,20 → 4,78"};
 const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
 let lang = 'en';
 
-// marquee (duplicated for seamless loop)
-$('#track').innerHTML = [...TAGS,...TAGS].map(t=>`<span>${t}</span>`).join('');
-
 // i18n
 const els = $$('[data-i18n]'); els.forEach(e=>e.dataset.en=e.innerHTML);
+const amts = $$('.amt').filter(e=>!e.dataset.i18n).map(e=>{const t=e.firstChild; return {t, en:t.textContent}});
+function fmtCount(el,v,final){
+  const d=+(el.dataset.dec||0), n=v.toLocaleString(lang==='es'?'es-AR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  return (el.dataset.prefix||'')+n+(final?(el.dataset.suffix||''):'');
+}
 function setLang(l){
   lang=l;
   els.forEach(e=>{const v=ES[e.dataset.i18n]; e.innerHTML=(l==='en'||v===undefined)?e.dataset.en:v;});
+  amts.forEach(a=>a.t.textContent = l==='es' ? (AMT_ES[a.en]||a.en) : a.en);
   document.documentElement.lang=l;
   $('#b-en').setAttribute('aria-pressed',l==='en'); $('#b-es').setAttribute('aria-pressed',l==='es');
+  $('#cc').setAttribute('aria-label', l==='es' ? 'Tarjeta de presentación. Girala para ver los datos de contacto.' : 'Business card. Flip it to see contact details.');
   try{localStorage.setItem('lang',l)}catch(e){}
-  roleIdx=0; charIdx=0; deleting=false;
   $$('.cv-link').forEach(a=>a.href='cv/Walter-Casis-CV-'+l.toUpperCase()+'.pdf');
   $$('[data-count]').forEach(e=>{if(e.dataset.done)e.textContent=fmtCount(e,+e.dataset.count,true)});
 }
@@ -432,57 +659,64 @@ $('#b-en').onclick=()=>setLang('en'); $('#b-es').onclick=()=>setLang('es');
 function setTheme(t){
   document.documentElement.dataset.theme=t;
   $('#theme').textContent = t==='dark' ? '☀' : '☾';
-  $('meta[name=theme-color]').content = t==='dark' ? '#070812' : '#f6f4ff';
+  $('meta[name=theme-color]').content = t==='dark' ? '#0b0a12' : '#faf8f4';
   try{localStorage.setItem('theme',t)}catch(e){}
 }
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
-// typing effect
-let roleIdx=0,charIdx=0,deleting=false;
-function type(){
-  const w=ROLES[lang][roleIdx%ROLES[lang].length];
-  $('#typed').textContent=w.slice(0,charIdx);
-  let delay=deleting?35:70;
-  if(!deleting&&charIdx===w.length){deleting=true;delay=1500}
-  else if(deleting&&charIdx===0){deleting=false;roleIdx++;delay=300}
-  else charIdx+=deleting?-1:1;
-  setTimeout(type,delay);
+// guilloché (banknote-style line patterns)
+function guilloche(svg,{cx,cy,R,A,n,rings,step,stroke,width}){
+  const NS='http://www.w3.org/2000/svg';
+  for(let k=0;k<rings;k++){
+    const r0=R-k*step, ph=k*0.35; let d='';
+    for(let i=0;i<=720;i++){
+      const t=i/720*Math.PI*2, r=r0+A*Math.sin(n*t+ph)+A*.45*Math.cos((n+3)*t-ph);
+      d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy+r*Math.sin(t)).toFixed(1);
+    }
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d+'Z'); p.setAttribute('fill','none'); p.setAttribute('stroke',stroke); p.setAttribute('stroke-width',width);
+    svg.appendChild(p);
+  }
 }
+(function(){
+  const bg=$('#guil-bg'), NS='http://www.w3.org/2000/svg';
+  bg.innerHTML='<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>';
+  guilloche(bg,{cx:450,cy:450,R:420,A:26,n:18,rings:22,step:15,stroke:'url(#gg)',width:1});
+  guilloche($('#guil-card'),{cx:330,cy:60,R:230,A:12,n:14,rings:16,step:11,stroke:'#fff',width:.8});
+})();
+
+// card flip on touch devices
+const cc=$('#cc');
+if(matchMedia('(hover:none)').matches) cc.addEventListener('click',e=>{if(!e.target.closest('a'))cc.classList.toggle('flip')});
+cc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target===cc){e.preventDefault();cc.classList.toggle('flip')}}});
+
+// transaction filters
+$$('#filters button').forEach(b=>b.onclick=()=>{
+  $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f; $$('#txs .tx').forEach(t=>t.hidden = f!=='all' && t.dataset.cat!==f);
+});
 
 // reveal on scroll + count-up
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 $$('.rv').forEach(e=>io.observe(e));
-function fmtCount(el,v,final){
-  const d=+(el.dataset.dec||0), n=v.toLocaleString(lang==='es'?'es-AR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-  return (el.dataset.prefix||'')+n+(final?(el.dataset.suffix||''):'');
-}
 function countUp(el){
-  const end=+el.dataset.count, t0=performance.now(), dur=1600;
-  (function f(t){const p=Math.min((t-t0)/dur,1), v=end*(1-Math.pow(1-p,3)); el.textContent=fmtCount(el,p===1?end:v,p===1); if(p===1)el.dataset.done=1; if(p<1)requestAnimationFrame(f)})(t0);
+  const end=+el.dataset.count, t0=performance.now(), dur=1800;
+  (function f(t){const p=Math.min((t-t0)/dur,1), v=Math.round(end*(1-Math.pow(1-p,3))); el.textContent=fmtCount(el,p===1?end:v,p===1); if(p===1)el.dataset.done=1; if(p<1)requestAnimationFrame(f)})(t0);
 }
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);co.unobserve(e.target)}}),{threshold:.6});
 $$('[data-count]').forEach(e=>co.observe(e));
 
-// scroll: progress, header, active link
-const secs=$$('section'), links=$$('.links a');
+// active nav link
+const secs=$$('section, #balance'), links=$$('.links a');
 addEventListener('scroll',()=>{
-  const h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight);
-  $('#progress').style.width=(p*100)+'%';
-  $('#hdr').classList.toggle('scrolled',h.scrollTop>20);
   let cur=''; secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur='#'+s.id});
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur));
 },{passive:true});
-
-// cursor spotlight + card glow
-const spot=$('#spot');
-addEventListener('pointermove',e=>{spot.style.left=e.clientX+'px';spot.style.top=e.clientY+'px'},{passive:true});
-$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
 $('#yr').textContent=new Date().getFullYear();
 let st=null,sl=null; try{st=localStorage.getItem('theme');sl=localStorage.getItem('lang')}catch(e){}
 setTheme(st||'dark');
 setLang(sl==='es'?'es':'en');
-type();
 </script>
 </body>
 </html>
