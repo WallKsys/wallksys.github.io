@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walter Casis · Engineering Manager</title>
+<meta name="description" content="Engineering Manager with 10+ years in fintech, core banking and cloud modernization. Buenos Aires, Argentina.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{
+  --bg:#f7f7f5;--surface:#ffffff;--text:#16181d;--muted:#5b6170;--line:#e3e4e8;
+  --accent:#2f5bea;--accent-soft:#e8eefe;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0d12;--surface:#12151c;--text:#eceef3;--muted:#9aa1b2;--line:#222633;
+  --accent:#7d9bff;--accent-soft:#1a2240;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font-weight:700;letter-spacing:.2px;color:var(--text)}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14px}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--text);text-decoration:none}
+.tools{display:flex;gap:8px}
+.btn{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;line-height:1}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+@media(max-width:720px){.links{display:none}.tools{margin-left:auto}}
+.hero{padding:88px 0 56px}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:12px 0 16px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);max-width:680px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta a{padding:10px 16px;border-radius:10px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:14px;background:var(--surface)}
+.cta a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta a:hover{text-decoration:none;border-color:var(--accent)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 24px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:14px}
+.job{display:grid;grid-template-columns:170px 1fr;gap:8px 28px;margin-bottom:34px}
+.job .when{color:var(--muted);font-size:14px}
+.job h3{margin:0;font-size:18px}
+.job .org{color:var(--muted);font-size:15px;margin-bottom:6px}
+.job ul{margin:8px 0 0;padding-left:18px}
+.job li{margin:4px 0}
+@media(max-width:720px){.job{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.skills h3{margin:0 0 6px;font-size:15px}
+.skills p{margin:0;color:var(--muted);font-size:15px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">WC</a>
+    <nav class="links">
+      <a href="#impact" data-i18n="nav_impact">Impact</a>
+      <a href="#experience" data-i18n="nav_exp">Experience</a>
+      <a href="#projects" data-i18n="nav_proj">Projects</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="btn" id="lang-en" aria-pressed="true">EN</button>
+      <button class="btn" id="lang-es" aria-pressed="false">ES</button>
+      <button class="btn" id="theme" aria-label="Toggle dark/light mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Engineering Manager · Buenos Aires</div>
+    <h1 data-i18n="h1">I lead engineering teams that modernize core banking and fintech platforms.</h1>
+    <p class="lead" data-i18n="lead">10+ years building and leading teams in high-scale fintech: credit cards, transaction engines and cloud migrations. Hands-on background in Java, Kotlin and AWS, and now integrating AI-assisted workflows into delivery.</p>
+    <div class="cta">
+      <a class="primary" href="#contact" data-i18n="cta_contact">Get in touch</a>
+      <a href="https://github.com/WallKsys" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/wallksys" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <section id="impact">
+    <h2 data-i18n="nav_impact">Impact</h2>
+    <div class="stats">
+      <div class="stat"><b>7K → 1M+</b><span data-i18n="s1">active credit cards supported after leading the cloud modernization</span></div>
+      <div class="stat"><b>48–72 h → min</b><span data-i18n="s2">points and cashback crediting time, via the transaction engine</span></div>
+      <div class="stat"><b>12</b><span data-i18n="s3">engineers led across Frontend, Backend and SQL/Core Banking</span></div>
+      <div class="stat"><b>99%</b><span data-i18n="s4">reconciliation match rate on ~15 daily processor files</span></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 data-i18n="nav_exp">Experience</h2>
+
+    <div class="job">
+      <div class="when">Jul 2023 – <span data-i18n="present">Present</span></div>
+      <div>
+        <h3 data-i18n="j1_t">Engineering Manager</h3>
+        <div class="org">ITTI Digital · <span data-i18n="remote_py">Paraguay (Remote)</span></div>
+        <ul>
+          <li data-i18n="j1_1">Led the move from 100% on-premise infrastructure to cloud microservices, scaling from 7,000 to over 1,000,000 active credit cards.</li>
+          <li data-i18n="j1_2">Led and mentored multidisciplinary teams of up to 12 engineers and consolidated a dedicated Backend pod of 7 developers.</li>
+          <li data-i18n="j1_3">Directed the credit card transaction engine, cutting points and cashback crediting from 48–72 hours to minutes.</li>
+          <li data-i18n="j1_4">Oversaw ~15 daily processor files (up to 2M records) and average peaks of 300,000 transactions per hour.</li>
+          <li data-i18n="j1_5">Went from frequent war rooms to almost none per month through engineering best practices, DDD and cloud resilience standards.</li>
+          <li data-i18n="j1_6">Integrated Generative AI into the development lifecycle, with an estimated 20% increase in delivery velocity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Jan 2022 – Jul 2023</div>
+      <div>
+        <h3 data-i18n="j2_t">Tech Lead</h3>
+        <div class="org">Wenance · <span data-i18n="remote_ar">Argentina (Remote)</span></div>
+        <ul>
+          <li data-i18n="j2_1">Led 4 backend developers building reactive microservices with Spring Boot and WebFlux.</li>
+          <li data-i18n="j2_2">Standardized RESTful API design practices, improving performance and reliability across financial services.</li>
+          <li data-i18n="j2_3">Drove growth through performance reviews, technical mentoring and agile execution.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Dec 2019 – Dec 2021</div>
+      <div>
+        <h3 data-i18n="j3_t">Senior Backend Engineer</h3>
+        <div class="org">Wenance · <span data-i18n="remote_ar">Argentina (Remote)</span></div>
+        <ul>
+          <li data-i18n="j3_1">Developed reactive microservices to handle peak credit card transaction volumes.</li>
+          <li data-i18n="j3_2">Maintained and expanded RESTful services with high code quality and automated test coverage.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">May 2019 – Dec 2019</div>
+      <div>
+        <h3 data-i18n="j4_t">Solution Architect</h3>
+        <div class="org">Beatcoding · <span data-i18n="j4_o">Client: Banco Galicia</span></div>
+        <ul>
+          <li data-i18n="j4_1">Designed the architecture to migrate the legacy COBOL credit card system to cloud microservices.</li>
+          <li data-i18n="j4_2">Defined domain models and integration interfaces ensuring scalability and zero downtime during the transition.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">2013 – 2019</div>
+      <div>
+        <h3 data-i18n="j5_t">Earlier development and analysis roles</h3>
+        <div class="org">Garbarino · Senasa</div>
+        <ul>
+          <li data-i18n="j5_1">Programmer Analyst at Garbarino (2017–2019) and Full Stack Java Developer at Senasa (2013–2017).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 data-i18n="nav_proj">Projects</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Broker Portfolio and Orders API</h3>
+        <p data-i18n="p1">Hexagonal architecture with idempotency and concurrency control. Unit tests, integration tests with Testcontainers and BDD with Cucumber. Built with AI agents using Spec-Driven Development.</p>
+        <ul class="tags"><li>Java 25</li><li>Spring Boot 4</li><li>PostgreSQL</li><li>Testcontainers</li></ul>
+        <p style="margin-top:12px"><a href="https://github.com/WallKsys/broker-api" target="_blank" rel="noopener">github.com/WallKsys/broker-api →</a></p>
+      </article>
+      <article class="card">
+        <h3>Invoice Reconciliation and Payment Agent</h3>
+        <p data-i18n="p2">Proof of concept where an LLM agent reconciles invoices against purchase orders while a deterministic core decides payments. Idempotent payments, audit trail of every agent action, human review escalation and an MCP server. Automated evals: 10/10 correct decisions, 0 safety violations.</p>
+        <ul class="tags"><li>Python 3.12</li><li>Anthropic API</li><li>SQLite</li><li>MCP</li></ul>
+        <p style="margin-top:12px"><a href="https://github.com/WallKsys/autonomous-ap-reconciler" target="_blank" rel="noopener">github.com/WallKsys/autonomous-ap-reconciler →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 data-i18n="nav_skills">Skills</h2>
+    <div class="skills">
+      <div><h3 data-i18n="k1">Leadership</h3><p data-i18n="k1v">Engineering management, mentoring, performance reviews, resource allocation, Agile and Scrum.</p></div>
+      <div><h3 data-i18n="k2">Architecture</h3><p>Microservices, DDD, hexagonal and event-driven architecture, Strangler Fig, cloud modernization.</p></div>
+      <div><h3 data-i18n="k3">Technology</h3><p>Java, Kotlin, Python, Spring Boot, WebFlux, Apache Kafka, AWS (ECS, EKS, RDS, SQS, SNS, S3, CloudWatch), Docker, Kubernetes, PostgreSQL, Oracle, CI/CD.</p></div>
+      <div><h3 data-i18n="k4">Fintech domain</h3><p data-i18n="k4v">Core banking, credit cards, transaction engines, real-time rewards and cashback, 3D Secure, reconciliation.</p></div>
+      <div><h3 data-i18n="k5">Education and languages</h3><p data-i18n="k5v">Higher Technician in Systems Analysis (IFTS 12). Scrum Foundation Professional Certificate (CertiProf). Spanish: native. English: intermediate (B1/B2).</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 data-i18n="nav_contact">Contact</h2>
+    <p data-i18n="c_txt">Open to Engineering Manager and technical leadership roles. Based in Buenos Aires, Argentina.</p>
+    <div class="cta">
+      <a class="primary" href="mailto:walter.casis.ar@gmail.com">walter.casis.ar@gmail.com</a>
+      <a href="https://linkedin.com/in/wallksys" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/WallKsys" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Walter Casis</div>
+</footer>
+
+<script>
+const T = {
+  en: {},
+  es: {
+    nav_impact:"Impacto", nav_exp:"Experiencia", nav_proj:"Proyectos", nav_skills:"Habilidades", nav_contact:"Contacto",
+    eyebrow:"Engineering Manager · Buenos Aires",
+    h1:"Lidero equipos de ingeniería que modernizan plataformas de core banking y fintech.",
+    lead:"Más de 10 años construyendo y liderando equipos en fintech de alto volumen: tarjetas de crédito, motores transaccionales y migraciones a la nube. Base técnica en Java, Kotlin y AWS, e integrando flujos de trabajo asistidos por IA en la entrega.",
+    cta_contact:"Contactame",
+    s1:"tarjetas de crédito activas soportadas tras liderar la modernización a la nube",
+    s2:"tiempo de acreditación de puntos y cashback, con el motor transaccional",
+    s3:"ingenieros liderados entre Frontend, Backend y SQL/Core Banking",
+    s4:"de coincidencia en conciliación sobre ~15 archivos diarios de procesadora",
+    present:"Actualidad", remote_py:"Paraguay (remoto)", remote_ar:"Argentina (remoto)",
+    j1_t:"Engineering Manager",
+    j1_1:"Lideré la transformación de infraestructura 100% on-premise a microservicios en la nube, escalando de 7.000 a más de 1.000.000 de tarjetas de crédito activas.",
+    j1_2:"Lideré y mentoreé equipos multidisciplinarios de hasta 12 ingenieros y consolidé un pod de Backend dedicado de 7 desarrolladores.",
+    j1_3:"Dirigí el motor transaccional de tarjetas, reduciendo la acreditación de puntos y cashback de 48–72 horas a minutos.",
+    j1_4:"Supervisé ~15 archivos diarios de procesadoras (hasta 2 millones de registros) y picos promedio de 300.000 transacciones por hora.",
+    j1_5:"Pasamos de war rooms frecuentes a casi ninguna por mes gracias a buenas prácticas de ingeniería, DDD y estándares de resiliencia en la nube.",
+    j1_6:"Integré IA generativa en el ciclo de desarrollo, con un aumento estimado del 20% en la velocidad de entrega.",
+    j2_t:"Tech Lead",
+    j2_1:"Lideré 4 desarrolladores backend construyendo microservicios reactivos con Spring Boot y WebFlux.",
+    j2_2:"Estandaricé las prácticas de diseño de APIs REST, mejorando el rendimiento y la confiabilidad de los servicios financieros.",
+    j2_3:"Impulsé el crecimiento del equipo con evaluaciones de desempeño, mentoring técnico y ejecución ágil.",
+    j3_t:"Senior Backend Engineer",
+    j3_1:"Desarrollé microservicios reactivos para soportar los picos de transacciones de tarjetas de crédito.",
+    j3_2:"Mantuve y amplié servicios REST con alta calidad de código y cobertura de tests automatizados.",
+    j4_t:"Arquitecto de soluciones", j4_o:"Cliente: Banco Galicia",
+    j4_1:"Diseñé la arquitectura para migrar el sistema legacy de tarjetas en COBOL a microservicios en la nube.",
+    j4_2:"Definí modelos de dominio e interfaces de integración que garantizaron escalabilidad y cero caída del servicio durante la transición.",
+    j5_t:"Roles previos de desarrollo y análisis",
+    j5_1:"Analista Programador en Garbarino (2017–2019) y Desarrollador Java Full Stack en Senasa (2013–2017).",
+    p1:"Arquitectura hexagonal con idempotencia y control de concurrencia. Tests unitarios, de integración con Testcontainers y BDD con Cucumber. Construido con agentes de IA mediante Spec-Driven Development.",
+    p2:"Prueba de concepto donde un agente LLM concilia facturas contra órdenes de compra mientras un núcleo determinístico decide los pagos. Pagos idempotentes, auditoría de cada acción del agente, escalamiento a revisión humana y un servidor MCP. Evals automatizados: 10/10 decisiones correctas, 0 violaciones de seguridad.",
+    k1:"Liderazgo", k1v:"Gestión de ingeniería, mentoring, evaluaciones de desempeño, asignación de recursos, Agile y Scrum.",
+    k2:"Arquitectura", k3:"Tecnología", k4:"Dominio fintech",
+    k4v:"Core banking, tarjetas de crédito, motores transaccionales, rewards y cashback en tiempo real, 3D Secure, conciliación.",
+    k5:"Formación e idiomas",
+    k5v:"Técnico Superior en Análisis de Sistemas (IFTS 12). Scrum Foundation Professional Certificate (CertiProf). Español: nativo. Inglés: intermedio (B1/B2).",
+    c_txt:"Abierto a roles de Engineering Manager y liderazgo técnico. Basado en Buenos Aires, Argentina."
+  }
+};
+const els = document.querySelectorAll('[data-i18n]');
+els.forEach(e => e.dataset.en = e.innerHTML);
+function setLang(l){
+  els.forEach(e => { const v = T[l][e.dataset.i18n]; e.innerHTML = (l === 'en' || v === undefined) ? e.dataset.en : v; });
+  document.documentElement.lang = l;
+  document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
+  document.getElementById('lang-es').setAttribute('aria-pressed', l === 'es');
+  try { localStorage.setItem('lang', l); } catch(e){}
+}
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.getElementById('theme').textContent = t === 'dark' ? '☀' : '☾';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b0d12' : '#f7f7f5';
+  try { localStorage.setItem('theme', t); } catch(e){}
+}
+document.getElementById('lang-en').onclick = () => setLang('en');
+document.getElementById('lang-es').onclick = () => setLang('es');
+document.getElementById('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+document.getElementById('year').textContent = new Date().getFullYear();
+let savedTheme = null, savedLang = null;
+try { savedTheme = localStorage.getItem('theme'); savedLang = localStorage.getItem('lang'); } catch(e){}
+setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+setLang(savedLang === 'es' ? 'es' : 'en');
+</script>
+</body>
+</html>
