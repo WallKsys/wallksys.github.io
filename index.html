@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Walter Casis · Engineering Manager · Fintech</title>
-<meta name="description" content="Engineering Manager with 10+ years in tech and 5 leading engineering teams in fintech: credit cards, transaction engines and cloud modernization. Buenos Aires, Argentina.">
+<meta name="description" content="Engineering Manager with 10+ years in tech, the last 5 leading engineering teams in fintech. Buenos Aires, Argentina.">
 <meta name="theme-color" content="#0b0a12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +119,22 @@ h1 em{font-weight:500;letter-spacing:-.02em}
 .bal-side div:last-child{border-bottom:0}
 @media(max-width:860px){.bal-side div{border-bottom:0;border-right:1px solid var(--line);padding:16px}.bal-side div:last-child{border-right:0}}
 .bal-side b{font:600 24px var(--mono);letter-spacing:-.02em}
+
+/* quote board (ticker) */
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.ticker.end{margin-top:90px}
+.tk-track{display:flex;width:max-content;animation:tk 90s linear infinite}
+.ticker.end .tk-track{animation-direction:reverse}
+.ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+.tk-set{display:flex;list-style:none;flex:none}
+.tk-set li{border-right:1px solid var(--line)}
+.tk-set li>*{display:flex;align-items:baseline;gap:10px;padding:15px 24px;font:400 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tk-set b{color:var(--text);font-weight:600;letter-spacing:.06em}
+.tk-set a i{font-style:normal;font-weight:600;color:var(--c)}
+.tk-set a{transition:background .2s}
+.tk-set a:hover,.tk-set a:focus-visible{background:var(--surface2)}
+.tk-set a:focus-visible{outline:2px solid var(--k2);outline-offset:-2px}
+@keyframes tk{to{transform:translateX(calc(-100%/3))}}
 
 /* sections */
 section{padding:100px 0 20px}
@@ -235,7 +251,7 @@ pre .s{color:#86efac}pre .n{color:#fbbf24}pre .k{color:#c4b5fd}pre .h{color:#f9a
 .barcode{height:34px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--text) 0 2px,transparent 2px 4px,var(--text) 4px 5px,transparent 5px 8px,var(--text) 8px 11px,transparent 11px 12px);opacity:.75}
 
 footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var(--muted)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.tk-set[aria-hidden]{display:none}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -268,7 +284,7 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
       <div class="rv">
         <div class="status"><span data-i18n="st">Status</span> <b data-i18n="stv">Available now</b> · Buenos Aires, AR</div>
         <h1 data-i18n="h1">Engineering Manager for products that <em class="hot">move money</em>.</h1>
-        <p class="lead" data-i18n="lead">More than a decade building software, the last five leading the teams behind credit cards, transaction engines and cloud migrations. I measure my work by what it moves: <strong>revenue, fraud stopped and money saved</strong>.</p>
+        <p class="lead" data-i18n="lead">More than a decade building software, the last five leading engineering teams in fintech. I measure my work by what it moves: <strong>revenue, fraud stopped and money saved</strong>.</p>
         <div class="btns">
           <a class="btn pri cv-link" href="cv/Walter-Casis-CV-EN.pdf" download><span data-i18n="cvdl">Download CV</span> ↓</a>
           <a class="btn" href="#transactions" data-i18n="cta2">See transactions</a>
@@ -324,6 +340,8 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
     </div>
   </div>
 </div>
+
+<div class="ticker" id="tk1"></div>
 
 <div class="wrap">
   <!-- TRANSACTIONS -->
@@ -518,6 +536,11 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
     </dl>
   </section>
 
+</div>
+
+<div class="ticker end" id="tk2"></div>
+
+<div class="wrap">
   <!-- NEXT MOVE -->
   <section id="next">
     <div class="next">
@@ -551,7 +574,7 @@ const ES = {
   n1:"Saldo",n2:"Movimientos",n3:"Historial",n5:"Términos",n6:"Ficha",n7:"Contacto",
   st:"Estado",stv:"Disponible ya",
   h1:"Engineering Manager de productos que <em class=\"hot\">mueven dinero</em>.",
-  lead:"Más de una década construyendo software y los últimos cinco liderando a los equipos detrás de tarjetas de crédito, motores transaccionales y migraciones a la nube. Mido mi trabajo por lo que mueve: <strong>ingresos, fraude frenado y ahorro</strong>.",
+  lead:"Más de una década construyendo software y los últimos cinco liderando equipos de ingeniería en fintech. Mido mi trabajo por lo que mueve: <strong>ingresos, fraude frenado y ahorro</strong>.",
   cvdl:"Descargar CV",cta2:"Ver movimientos",cta3:"Escribime",
   found:"Si la encontraste, escribime.",hint:"↻ pasá el mouse o tocá la tarjeta",
   b1:"Impacto acumulado en el negocio · ITTI Digital",
@@ -632,8 +655,49 @@ const ES = {
   r1:"Destinatario",r2:"Rol",r2v:"EM · liderazgo técnico",r3:"Estado"
 };
 const AMT_ES = {"+US$1,600,000":"+US$1.600.000","+US$1,000,000":"+US$1.000.000","+US$773,000":"+US$773.000","4.20 → 4.78":"4,20 → 4,78"};
+// quote board: symbols can be "EN|ES". [symbol, label EN, label ES] or [symbol, TX ref, trend]. TX values are read from the transactions list.
+const TICKERS = {
+  tk1:[
+    ["JAVA","Backend"],["KAFKA","Event-driven","Eventos"],["3DS","TX-0101","▲"],["KOTLIN","Backend"],["SPRING","Boot · WebFlux"],
+    ["CARDS|TARJETAS","TX-0106","▲"],["AWS","Cloud","Nube"],["K8S","Kubernetes"],["API","TX-0103","▲"],["PYTHON","Backend"],["DOCKER","Containers","Contenedores"],
+    ["FILES|ARCHIVOS","TX-0108","▼"],["PGSQL","PostgreSQL"],["ORACLE","Data","Datos"],["CI/CD","Delivery","Entrega"],["GENAI|IA GEN","TX-0111","▼"],["LLM","Agents","Agentes"],["MCP","AI","IA"],["EVALS","AI","IA"]
+  ],
+  tk2:[
+    ["EM","Engineering management","Gestión de ingeniería"],["CORE","Core banking"],["ADVANCE|ADELANTO","TX-0102","▲"],["COACH","Mentoring","Mentoría"],["DDD","Architecture","Arquitectura"],
+    ["RECON|CONCIL","TX-0109","▼"],["ROADMAP","Business-aligned","Alineado al negocio"],["TXN","Transaction engines","Motores transaccionales"],["CSAT","TX-0104","▲"],["HEXA","Hexagonal architecture","Arquitectura hexagonal"],
+    ["INCIDENTS|INCIDENTES","TX-0110","▼"],["SDD","Spec-Driven Development"],["INSTALLMENTS|CUOTAS","TX-0105","▲"],["STRANGLER","Legacy migration","Migración de legados"],["AGILE|ÁGIL","Delivery","Entrega"]
+  ]
+};
 const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
 let lang = 'en';
+
+// quote board
+const txRow = Object.fromEntries($$('.tx').map(t=>[$('.ref',t).textContent,t]));
+function drawTickers(){
+  for(const id in TICKERS){
+    const el=$('#'+id), items=TICKERS[id].map(([s,a,b])=>{
+      const [se,sx]=s.split('|'), sym=lang==='es'&&sx||se;
+      const row=txRow[a];
+      if(!row) return `<li><span><b>${sym}</b>${lang==='es'&&b?b:a}</span></li>`;
+      const amt=$('.amt',row), v=amt.firstChild.textContent.replace(/^\+/,'').replace('<','&lt;'), unit=$('.amt small',row).textContent;
+      return `<li><a href="#transactions" data-tx="${a}" style="--c:var(--${amt.matches('.pos')?'rev':row.dataset.cat})" title="${a} · ${unit}"><b>${sym}</b><i>${b} ${v}</i></a></li>`;
+    }).join('');
+    el.setAttribute('role','region');
+    el.setAttribute('aria-label',lang==='es'?'Habilidades y resultados':'Skills and results');
+    // three copies for a seamless loop; only the first is exposed to keyboard and screen readers
+    el.innerHTML=`<div class="tk-track"><ul class="tk-set">${items}</ul>`+`<ul class="tk-set" aria-hidden="true">${items.replaceAll('<a ','<a tabindex="-1" ')}</ul>`.repeat(2)+'</div>';
+  }
+}
+$$('.ticker').forEach(el=>{
+  el.addEventListener('click',e=>{
+    const a=e.target.closest('[data-tx]'); if(!a) return;
+    e.preventDefault();
+    const row=txRow[a.dataset.tx];
+    if(row.hidden) $('#filters [data-f="all"]').click();
+    row.open=true; $('summary',row).focus({preventScroll:true}); row.scrollIntoView({block:'center'});
+  });
+  el.addEventListener('focusout',()=>{el.scrollLeft=0});
+});
 
 // i18n
 const els = $$('[data-i18n]'); els.forEach(e=>e.dataset.en=e.innerHTML);
@@ -646,6 +710,7 @@ function setLang(l){
   lang=l;
   els.forEach(e=>{const v=ES[e.dataset.i18n]; e.innerHTML=(l==='en'||v===undefined)?e.dataset.en:v;});
   amts.forEach(a=>a.t.textContent = l==='es' ? (AMT_ES[a.en]||a.en) : a.en);
+  drawTickers();
   document.documentElement.lang=l;
   $('#b-en').setAttribute('aria-pressed',l==='en'); $('#b-es').setAttribute('aria-pressed',l==='es');
   $('#cc').setAttribute('aria-label', l==='es' ? 'Tarjeta de presentación. Girala para ver los datos de contacto.' : 'Business card. Flip it to see contact details.');
