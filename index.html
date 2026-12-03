@@ -507,6 +507,47 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
           </div>
         </div>
       </article>
+
+      <article class="ep rv" style="--c:var(--cust)">
+        <div class="ep-head"><span class="verb">RPC</span><span class="path">rpc/create_household</span><span class="ver" data-i18n="p3v">React Native · Phase 2/5</span></div>
+        <div class="ep-body">
+          <div class="ep-doc">
+            <h3 data-i18n="p3t">Hogarly — household expense tracker</h3>
+            <div class="tagline" data-i18n="p3g">“The database holds the rules; the app only asks.”</div>
+            <p data-i18n="p3">A mobile app to track household expenses: how much was spent, what is committed and who owes whom. Built so every household's setup—members, splits, payment methods, billing periods, categories and caps—is configuration, not code. Currently in phase 2 of 5 (Google sign-in, household creation and full configuration live; expense entry next).</p>
+            <h4 data-i18n="hWhy">How I built it</h4>
+            <ul data-i18n="p3b">
+              <li>Designed <strong>spec-first</strong> across 5 phased plans: full design doc, SQL schema and phase plans written before coding.</li>
+              <li>One <strong>unified check gate</strong> runs TypeScript types, Jest + React Native Testing Library, shared SQL/TS case verification and pgTAP database tests.</li>
+              <li>Date and statement rules are intentionally implemented in both SQL and TypeScript and verified against the same <strong>shared-cases</strong> fixtures so client previews never drift from the database.</li>
+            </ul>
+            <h4 data-i18n="hKey">Key decisions</h4>
+            <ul data-i18n="p3k">
+              <li><strong>Rules live in PostgreSQL</strong>: reads are isolated per household via Row Level Security (RLS) and money writes only happen through audited RPC functions—never direct table inserts.</li>
+              <li>Exact math everywhere: integer amounts in the currency's minor unit and split percentages in hundredths that must be positive and sum to 100.</li>
+              <li>Fail-safe offline behavior: if the network cannot confirm whether a user already belongs to a household, the app offers to retry and never creates a duplicate.</li>
+              <li>Google-only native auth (no passwords handled by the app), per-member expense privacy defaults and strict secret isolation outside EXPO_PUBLIC_*.</li>
+            </ul>
+          </div>
+          <div class="ep-side">
+            <div class="stack"><span>Expo 58</span><span>React Native</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL 17</span><span>RLS</span><span>pgTAP</span><span>Jest</span></div>
+<pre><span class="h">200 OK</span>
+{
+  <span class="k">"status"</span>: <span class="s">"phase 2/5 · in progress"</span>,
+  <span class="k">"platform"</span>: <span class="s">"Android (Expo + EAS)"</span>,
+  <span class="k">"rules_engine"</span>: <span class="s">"PostgreSQL RPC + RLS"</span>,
+  <span class="k">"money"</span>: <span class="s">"integer minor units"</span>,
+  <span class="k">"splits"</span>: <span class="s">"hundredths, sum = 100"</span>,
+  <span class="k">"migrations"</span>: <span class="n">13</span>,
+  <span class="k">"parity"</span>: <span class="s">"shared SQL/TS cases"</span>,
+  <span class="k">"direct_writes"</span>: <span class="n">0</span>
+}</pre>
+            <div class="ep-links">
+              <a href="https://github.com/WallKsys/hogarly" target="_blank" rel="noopener" data-i18n="lRepo">Repository ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -638,6 +679,12 @@ const ES = {
   p2:"El backend de un bróker de inversiones: cartera, búsqueda de instrumentos, órdenes de compra y venta, depósitos y extracciones. El problema real no son los endpoints sino que los números cierren: sin saldos negativos, sin compras duplicadas por un reintento y sin que un usuario vea datos de otro.",
   p2b:"<li><strong>Spec-driven</strong> con GitHub Spec Kit: una constitución y, para cada una de sus 11 funcionalidades, spec, plan, contrato y tareas.</li><li>Un agente de IA implementa desde las specs; otro las escribe y <strong>revisa en modo adversario</strong>, con 18 controles automáticos en cada pull request.</li><li>Test-first con evidencia, pull requests de menos de 400 líneas y main protegida. En la v1.1 pasó de 165 a 103 archivos de producción con los mismos tests en verde.</li>",
   p2k:"<li>La tabla de órdenes es el libro contable: efectivo, posiciones y reservas siempre se calculan desde ahí.</li><li>Las órdenes pendientes <strong>reservan</strong> lo que comprometen; claves de idempotencia y bloqueos por cuenta evitan el doble gasto.</li><li>SQL explícito sin ORM, dinero en decimales exactos, errores estándar RFC 9457 y contrato OpenAPI.</li><li>OpenTelemetry y dashboards en Grafana, con objetivos p95/p99 verificados sobre 10 millones de órdenes.</li>",
+  p3v:"React Native · Fase 2/5",
+  p3t:"Hogarly — app de gastos del hogar",
+  p3g:"“Las reglas viven en la base; la app solo pregunta.”",
+  p3:"Una app móvil para llevar los gastos de un hogar: cuánto se gastó, cuánto está comprometido y quién le debe a quién. Pensada para que miembros, repartos, medios de pago, períodos, categorías y topes sean configuración y no código. Hoy en fase 2 de 5 (ingreso con Google, creación y configuración del hogar listas; próxima fase: carga de gastos).",
+  p3b:"<li>Diseñada <strong>spec-first</strong> en 5 fases: documento de diseño, esquema SQL y planes por fase escritos antes de programar.</li><li>Un único <strong>check gate</strong> corre tipos de TypeScript, tests de Jest + React Native Testing Library, verificación de casos compartidos y pruebas pgTAP en base de datos.</li><li>Las reglas de fechas y resúmenes viven a propósito en SQL y TypeScript, validadas contra los mismos <strong>shared-cases</strong> para que la vista previa nunca se desvíe de la base.</li>",
+  p3k:"<li><strong>Las reglas viven en PostgreSQL</strong>: las lecturas se aíslan por hogar con Row Level Security (RLS) y el dinero se escribe solo por funciones RPC, nunca con inserts directos.</li><li>Matemática exacta en todo: montos enteros en la unidad mínima de la moneda y porcentajes de reparto en centésimas que siempre son positivos y suman 100.</li><li>Sin red no se asume nada: si no puede confirmar si la persona ya tiene un hogar, la app ofrece reintentar y nunca crea otro duplicado.</li><li>Ingreso nativo solo con Google (sin contraseñas en la app), privacidad configurable por persona para gastos personales y secretos fuera de EXPO_PUBLIC_*.</li>",
   t5:"Términos y condiciones de trabajar conmigo",m5:"Última actualización: dic 2026",
   l1h:"Las personas crecen, o el equipo no escala.",l1:"Mentoring, evaluaciones de desempeño y caminos de crecimiento claros. Ayudé a armar un pod de Backend desde cero, formando en tecnología y metodologías ágiles.",
   l2h:"Toda decisión técnica tiene un número de negocio.",l2:"Roadmaps técnicos alineados con la estrategia del negocio, con los trade-offs a la vista.",
