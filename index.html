@@ -440,20 +440,60 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
     <p class="intro rv" data-i18n="i4">Side projects where I test, hands-on, how I would want a team to build with AI agents: specs first, automated guardrails everywhere, and humans in charge of what matters.</p>
     <div class="api rv">
       <div class="api-tabs" role="tablist" aria-label="Projects">
-        <button type="button" class="api-tab" id="tab-p1" role="tab" aria-selected="true" aria-controls="panel-p1" data-tab="0" tabindex="0" style="--c:var(--fraud)">
-          <span class="tab-top"><span class="verb">MCP</span><span class="tab-path">tools/pay_invoice</span></span>
-          <span class="tab-sub" data-i18n="t1s">AI payment agent · fail-closed</span>
-        </button>
-        <button type="button" class="api-tab" id="tab-p2" role="tab" aria-selected="false" aria-controls="panel-p2" data-tab="1" tabindex="-1" style="--c:var(--rev)">
+        <button type="button" class="api-tab" id="tab-p2" role="tab" aria-selected="true" aria-controls="panel-p2" data-tab="0" tabindex="0" style="--c:var(--rev)">
           <span class="tab-top"><span class="verb">POST</span><span class="tab-path">/api/v1/orders</span></span>
           <span class="tab-sub" data-i18n="t2s">Broker · 10M orders, spec-driven</span>
+        </button>
+        <button type="button" class="api-tab" id="tab-p1" role="tab" aria-selected="false" aria-controls="panel-p1" data-tab="1" tabindex="-1" style="--c:var(--fraud)">
+          <span class="tab-top"><span class="verb">MCP</span><span class="tab-path">tools/pay_invoice</span></span>
+          <span class="tab-sub" data-i18n="t1s">AI payment agent · fail-closed</span>
         </button>
         <button type="button" class="api-tab" id="tab-p3" role="tab" aria-selected="false" aria-controls="panel-p3" data-tab="2" tabindex="-1" style="--c:var(--cust)">
           <span class="tab-top"><span class="verb">RPC</span><span class="tab-path">rpc/create_household</span></span>
           <span class="tab-sub" data-i18n="t3s">Hogarly · Mobile app, SQL-first rules</span>
         </button>
       </div>
-      <article class="ep active" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1" style="--c:var(--fraud)">
+      <article class="ep active" id="panel-p2" role="tabpanel" aria-labelledby="tab-p2" style="--c:var(--rev)">
+        <div class="ep-head"><span class="verb">POST</span><span class="path">/api/v1/orders</span><span class="ver">Java · v1.1.0</span></div>
+        <div class="ep-body">
+          <div class="ep-doc">
+            <h3 data-i18n="p2t">Broker portfolio &amp; orders API</h3>
+            <div class="tagline" data-i18n="p2g">“Keep the books right, even when the network fails.”</div>
+            <p data-i18n="p2">The backend of an investment broker: portfolio, instrument search, buy and sell orders, deposits and withdrawals. The real problem isn't the endpoints but keeping the books accurate: no negative balances, no duplicate purchases after a retry, no user seeing someone else's data.</p>
+            <h4 data-i18n="hWhy">How I built it</h4>
+            <ul data-i18n="p2b">
+              <li><strong>Spec-driven</strong> with GitHub Spec Kit: a constitution, then spec, plan, contract and tasks for each of its 11 features.</li>
+              <li>One AI agent implements from the specs; another writes them and <strong>reviews adversarially</strong>, with 18 automated checks on every pull request.</li>
+              <li>Test-first with evidence, pull requests under 400 lines and a protected main branch. In v1.1 it went from 165 to 103 production files with the same tests passing.</li>
+            </ul>
+            <h4 data-i18n="hKey">Key decisions</h4>
+            <ul data-i18n="p2k">
+              <li>The orders table is the ledger: cash, positions and reservations are always calculated from it.</li>
+              <li>Pending orders <strong>reserve</strong> what they commit; idempotency keys and per-account locks stop double spending.</li>
+              <li>Explicit SQL with no ORM, exact decimal money, standard RFC 9457 errors and an OpenAPI contract.</li>
+              <li>OpenTelemetry and Grafana dashboards, with p95/p99 targets verified on 10 million orders.</li>
+            </ul>
+          </div>
+          <div class="ep-side">
+            <div class="stack"><span>Java 25</span><span>Spring Boot 4.1</span><span>PostgreSQL 18</span><span>Flyway</span><span>ArchUnit</span><span>Cucumber</span><span>OpenTelemetry</span></div>
+<pre><span class="h">201 Created</span>
+{
+  <span class="k">"architecture"</span>: <span class="s">"hexagonal"</span>,
+  <span class="k">"specs_delivered"</span>: <span class="n">11</span>,
+  <span class="k">"bdd_scenarios"</span>: <span class="n">120</span>,
+  <span class="k">"checks_per_pr"</span>: <span class="n">18</span>,
+  <span class="k">"max_pr_lines"</span>: <span class="n">400</span>,
+  <span class="k">"volume_tested"</span>: <span class="s">"10M orders"</span>,
+  <span class="k">"negative_balances"</span>: <span class="n">0</span>
+}</pre>
+            <div class="ep-links">
+              <a href="https://github.com/WallKsys/broker-api" target="_blank" rel="noopener" data-i18n="lRepo">Repository ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ep" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1" hidden style="--c:var(--fraud)">
         <div class="ep-head"><span class="verb">MCP</span><span class="path">tools/pay_invoice</span><span class="ver">Python · PoC</span></div>
         <div class="ep-body">
           <div class="ep-doc">
@@ -492,46 +532,6 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
             <div class="ep-links">
               <a href="https://github.com/WallKsys/autonomous-ap-reconciler" target="_blank" rel="noopener" data-i18n="lRepo">Repository ↗</a>
               <a href="https://wallksys.github.io/autonomous-ap-reconciler/" target="_blank" rel="noopener" data-i18n="lDocs">Docs site ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="ep" id="panel-p2" role="tabpanel" aria-labelledby="tab-p2" hidden style="--c:var(--rev)">
-        <div class="ep-head"><span class="verb">POST</span><span class="path">/api/v1/orders</span><span class="ver">Java · v1.1.0</span></div>
-        <div class="ep-body">
-          <div class="ep-doc">
-            <h3 data-i18n="p2t">Broker portfolio &amp; orders API</h3>
-            <div class="tagline" data-i18n="p2g">“Keep the books right, even when the network fails.”</div>
-            <p data-i18n="p2">The backend of an investment broker: portfolio, instrument search, buy and sell orders, deposits and withdrawals. The real problem isn't the endpoints but keeping the books accurate: no negative balances, no duplicate purchases after a retry, no user seeing someone else's data.</p>
-            <h4 data-i18n="hWhy">How I built it</h4>
-            <ul data-i18n="p2b">
-              <li><strong>Spec-driven</strong> with GitHub Spec Kit: a constitution, then spec, plan, contract and tasks for each of its 11 features.</li>
-              <li>One AI agent implements from the specs; another writes them and <strong>reviews adversarially</strong>, with 18 automated checks on every pull request.</li>
-              <li>Test-first with evidence, pull requests under 400 lines and a protected main branch. In v1.1 it went from 165 to 103 production files with the same tests passing.</li>
-            </ul>
-            <h4 data-i18n="hKey">Key decisions</h4>
-            <ul data-i18n="p2k">
-              <li>The orders table is the ledger: cash, positions and reservations are always calculated from it.</li>
-              <li>Pending orders <strong>reserve</strong> what they commit; idempotency keys and per-account locks stop double spending.</li>
-              <li>Explicit SQL with no ORM, exact decimal money, standard RFC 9457 errors and an OpenAPI contract.</li>
-              <li>OpenTelemetry and Grafana dashboards, with p95/p99 targets verified on 10 million orders.</li>
-            </ul>
-          </div>
-          <div class="ep-side">
-            <div class="stack"><span>Java 25</span><span>Spring Boot 4.1</span><span>PostgreSQL 18</span><span>Flyway</span><span>ArchUnit</span><span>Cucumber</span><span>OpenTelemetry</span></div>
-<pre><span class="h">201 Created</span>
-{
-  <span class="k">"architecture"</span>: <span class="s">"hexagonal"</span>,
-  <span class="k">"specs_delivered"</span>: <span class="n">11</span>,
-  <span class="k">"bdd_scenarios"</span>: <span class="n">120</span>,
-  <span class="k">"checks_per_pr"</span>: <span class="n">18</span>,
-  <span class="k">"max_pr_lines"</span>: <span class="n">400</span>,
-  <span class="k">"volume_tested"</span>: <span class="s">"10M orders"</span>,
-  <span class="k">"negative_balances"</span>: <span class="n">0</span>
-}</pre>
-            <div class="ep-links">
-              <a href="https://github.com/WallKsys/broker-api" target="_blank" rel="noopener" data-i18n="lRepo">Repository ↗</a>
             </div>
           </div>
         </div>
