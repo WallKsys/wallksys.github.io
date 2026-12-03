@@ -187,8 +187,23 @@ h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;font-
 .hrow .jump{display:inline-block;margin-top:6px;font:500 13px var(--mono);color:var(--k2)}
 
 /* API */
-.api{display:grid;gap:22px;margin-top:26px}
+.api{display:grid;gap:14px;margin-top:26px}
+.api-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.api-tab{flex:1 1 200px;min-width:190px;text-align:left;padding:10px 13px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,border-color .2s,color .2s;display:flex;flex-direction:column;gap:4px;font-family:var(--sans)}
+.api-tab:hover{background:var(--surface);color:var(--text)}
+.api-tab[aria-selected="true"]{background:var(--surface);color:var(--text);border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:inset 0 -2px 0 var(--c)}
+.tab-top{display:flex;align-items:center;gap:8px;font:500 12.5px var(--mono);min-width:0}
+.tab-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab-sub{font:500 12.5px var(--sans);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-tab[aria-selected="true"] .tab-sub{color:var(--text)}
 .ep{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.ep[hidden]{display:none}
+.ep.active{animation:epIn .24s ease}
+@keyframes epIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.api-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:500 12.5px var(--mono)}
+.api-nav button{border:1px solid var(--line);background:var(--surface2);color:var(--text);font:500 12.5px var(--mono);padding:7px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+.api-nav button:hover{border-color:var(--k2);color:var(--k2)}
+.api-pos{color:var(--muted);font-variant-numeric:tabular-nums}
 .ep-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px;border-bottom:1px solid var(--line);font:500 14px var(--mono)}
 .ep-head .path{flex:1;min-width:0;overflow:auto;white-space:nowrap}
 .ep-head .ver{font:400 12px var(--mono);color:var(--muted)}
@@ -423,8 +438,22 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
   <section id="api">
     <div class="sh rv"><h2 data-i18n="t4">Public API</h2><div class="meta" data-i18n="m4">Side projects · v1</div></div>
     <p class="intro rv" data-i18n="i4">Side projects where I test, hands-on, how I would want a team to build with AI agents: specs first, automated guardrails everywhere, and humans in charge of what matters.</p>
-    <div class="api">
-      <article class="ep rv" style="--c:var(--fraud)">
+    <div class="api rv">
+      <div class="api-tabs" role="tablist" aria-label="Projects">
+        <button type="button" class="api-tab" id="tab-p1" role="tab" aria-selected="true" aria-controls="panel-p1" data-tab="0" tabindex="0" style="--c:var(--fraud)">
+          <span class="tab-top"><span class="verb">MCP</span><span class="tab-path">tools/pay_invoice</span></span>
+          <span class="tab-sub" data-i18n="t1s">AI payment agent · fail-closed</span>
+        </button>
+        <button type="button" class="api-tab" id="tab-p2" role="tab" aria-selected="false" aria-controls="panel-p2" data-tab="1" tabindex="-1" style="--c:var(--rev)">
+          <span class="tab-top"><span class="verb">POST</span><span class="tab-path">/api/v1/orders</span></span>
+          <span class="tab-sub" data-i18n="t2s">Broker · 10M orders, spec-driven</span>
+        </button>
+        <button type="button" class="api-tab" id="tab-p3" role="tab" aria-selected="false" aria-controls="panel-p3" data-tab="2" tabindex="-1" style="--c:var(--cust)">
+          <span class="tab-top"><span class="verb">RPC</span><span class="tab-path">rpc/create_household</span></span>
+          <span class="tab-sub" data-i18n="t3s">Hogarly · Mobile app, SQL-first rules</span>
+        </button>
+      </div>
+      <article class="ep active" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1" style="--c:var(--fraud)">
         <div class="ep-head"><span class="verb">MCP</span><span class="path">tools/pay_invoice</span><span class="ver">Python · PoC</span></div>
         <div class="ep-body">
           <div class="ep-doc">
@@ -468,7 +497,7 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
         </div>
       </article>
 
-      <article class="ep rv" style="--c:var(--rev)">
+      <article class="ep" id="panel-p2" role="tabpanel" aria-labelledby="tab-p2" hidden style="--c:var(--rev)">
         <div class="ep-head"><span class="verb">POST</span><span class="path">/api/v1/orders</span><span class="ver">Java · v1.1.0</span></div>
         <div class="ep-body">
           <div class="ep-doc">
@@ -508,7 +537,7 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
         </div>
       </article>
 
-      <article class="ep rv" style="--c:var(--cust)">
+      <article class="ep" id="panel-p3" role="tabpanel" aria-labelledby="tab-p3" hidden style="--c:var(--cust)">
         <div class="ep-head"><span class="verb">RPC</span><span class="path">rpc/create_household</span><span class="ver" data-i18n="p3v">React Native · Phase 2/5</span></div>
         <div class="ep-body">
           <div class="ep-doc">
@@ -548,6 +577,11 @@ footer{padding:70px 0 40px;text-align:center;font:400 12px var(--mono);color:var
           </div>
         </div>
       </article>
+      <div class="api-nav">
+        <button type="button" id="api-prev" data-i18n="prev">← Previous</button>
+        <span class="api-pos" id="api-pos">01 / 03</span>
+        <button type="button" id="api-next" data-i18n="next">Next →</button>
+      </div>
     </div>
   </section>
 
@@ -669,6 +703,10 @@ const ES = {
   t4:"API pública",m4:"Proyectos propios · v1",
   i4:"Proyectos propios donde pruebo en primera persona cómo quiero que un equipo construya con agentes de IA: primero la especificación, guardrails automáticos en todo y las personas a cargo de lo que importa.",
   hWhy:"Cómo lo construí",hKey:"Decisiones clave",lRepo:"Repositorio ↗",lDocs:"Sitio de documentación ↗",
+  t1s:"Agente IA de pagos · fail-closed",
+  t2s:"Bróker · 10M órdenes, spec-driven",
+  t3s:"Hogarly · App móvil, reglas en SQL",
+  prev:"← Anterior",next:"Siguiente →",
   p1t:"Agente de conciliación de facturas y pagos",
   p1g:"“El LLM propone, el núcleo decide.”",
   p1:"Un agente de IA concilia facturas de proveedores contra órdenes de compra y las paga. La pregunta detrás: ¿puede un agente mover dinero real sin que ninguna garantía financiera dependa de que el modelo acierte? Ante la duda, falla cerrado: no paga y escala a una persona.",
@@ -761,6 +799,7 @@ function setLang(l){
   document.documentElement.lang=l;
   $('#b-en').setAttribute('aria-pressed',l==='en'); $('#b-es').setAttribute('aria-pressed',l==='es');
   $('#cc').setAttribute('aria-label', l==='es' ? 'Tarjeta de presentación. Girala para ver los datos de contacto.' : 'Business card. Flip it to see contact details.');
+  $('.api-tabs').setAttribute('aria-label', l==='es' ? 'Proyectos' : 'Projects');
   try{localStorage.setItem('lang',l)}catch(e){}
   $$('.cv-link').forEach(a=>a.href='cv/Walter-Casis-CV-'+l.toUpperCase()+'.pdf');
   $$('[data-count]').forEach(e=>{if(e.dataset.done)e.textContent=fmtCount(e,+e.dataset.count,true)});
@@ -806,6 +845,33 @@ cc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target==
 $$('#filters button').forEach(b=>b.onclick=()=>{
   $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const f=b.dataset.f; $$('#txs .tx').forEach(t=>t.hidden = f!=='all' && t.dataset.cat!==f);
+});
+
+// public API tabs
+const apiTabs=$$('.api-tab'), apiPanels=$$('.api .ep');
+let apiIdx=0;
+function setApiTab(idx,focusTab){
+  const n=apiPanels.length;
+  apiIdx=((idx%n)+n)%n;
+  apiTabs.forEach((t,i)=>{
+    const on=i===apiIdx;
+    t.setAttribute('aria-selected',on);
+    t.tabIndex=on?0:-1;
+  });
+  apiPanels.forEach((p,i)=>{
+    const on=i===apiIdx;
+    p.hidden=!on;
+    p.classList.toggle('active',on);
+  });
+  $('#api-pos').textContent=String(apiIdx+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  if(focusTab) apiTabs[apiIdx].focus();
+}
+apiTabs.forEach((t,i)=>t.addEventListener('click',()=>setApiTab(i)));
+$('#api-prev').addEventListener('click',()=>setApiTab(apiIdx-1));
+$('#api-next').addEventListener('click',()=>setApiTab(apiIdx+1));
+$('.api-tabs').addEventListener('keydown',e=>{
+  const map={ArrowRight:apiIdx+1,ArrowLeft:apiIdx-1,Home:0,End:apiPanels.length-1};
+  if(e.key in map){e.preventDefault();setApiTab(map[e.key],true);}
 });
 
 // reveal on scroll + count-up
